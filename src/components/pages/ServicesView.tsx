@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "@/components/ui/Link";
 import FaqSection from "@/components/sections/FaqSection";
 import ServiceCards from "@/components/sections/ServiceCards";
+import RegionLinks from "@/components/regions/RegionLinks";
 import { ConsultationCta } from "@/components/services/shared";
 import Reveal from "@/components/ui/Reveal";
 import { itemListJsonLd, jsonLdScript } from "@/lib/seo";
@@ -88,6 +89,8 @@ export default function ServicesView({ lang = "en" }: { lang?: Locale }) {
           ))}
         </div>
       </section>
+
+      <RegionLinks lang={lang} />
 
       <FaqSection items={c.faqs} lang={lang} />
 

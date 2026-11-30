@@ -11,6 +11,7 @@ import {
 } from "@/components/services/shared";
 import DriveVideo from "@/components/ui/DriveVideo";
 import MediaSlider from "@/components/ui/MediaSlider";
+import RegionLinks from "@/components/regions/RegionLinks";
 import Reveal from "@/components/ui/Reveal";
 import { isRtl, localeHref, type Locale } from "@/i18n/config";
 import { localizeThreeDSubService } from "@/lib/ar/localized-sub-services";
@@ -124,6 +125,8 @@ export default function ThreeDVisualizationSubServiceView({ service: baseService
       )}
 
       <BenefitsSection lang={lang} benefits={service.benefits} image={service.benefitsImage} alt={serviceImageAlt(service.slug, lang === "ar" ? `فوائد ${service.title}` : `${service.title} benefits`, lang)} columns={4} />
+
+      <RegionLinks lang={lang} />
 
       <ConsultationCta
         lang={lang}

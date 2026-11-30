@@ -154,11 +154,31 @@ const en = {
     next: "Next services",
   },
   legacyArticle: {
-    eyebrow: "/ Mimar insights",
     publishedBy: "Published by Mimar Studios",
-    discussProject: "Discuss a project",
-    // One line above the button on every article: a keyword link back to the home page.
+    // One line above the closing banner on every article: a keyword link back to the home page.
     studioLine: "Mimar Studios is a [3D architecture firm](/) working with developers in the USA, the Gulf and Pakistan.",
+    // Article page layout (30 Nov 2026 redesign).
+    home: "Home",
+    updated: "Updated",
+    minRead: "min read",
+    inThisArticle: "In this article",
+    keepReading: "Keep reading",
+    allArticles: "All articles",
+    sidebarTitle: "Need renders for your project?",
+    sidebarBody: "We reply within one working day.",
+    sidebarButton: "Get a quote",
+    ctaEyebrow: "3D visualization studio",
+    // Banner heading by blog category; `general` for articles in none.
+    ctaTitles: {
+      general: "Have a project in mind?",
+      architecture: "Planning a new building?",
+      "3d-visualization": "Need renders for your project?",
+      "vr-real-estate": "Let buyers walk through it first.",
+      "real-estate-tech": "Selling off-plan?",
+    },
+    ctaPoints: ["Share your plans or sketches", "We reply within one working day", "Renders, animation and virtual tours"],
+    ctaButton: "Talk to us",
+    ctaProjects: "See our projects",
   },
   contactForm: {
     firstName: "First name",
