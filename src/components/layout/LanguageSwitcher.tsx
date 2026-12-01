@@ -31,11 +31,17 @@ export default function LanguageSwitcher({ lang, dict, dark }: { lang: Locale; d
       lang={other}
       aria-label={dict.languageSwitcher[other]}
       title={dict.languageSwitcher[other]}
-      className={`flex min-h-11 items-center px-1 py-1 text-sm font-semibold uppercase transition-colors ${
+      // Always "E / ع" in that order, on Arabic pages too (dir="ltr"). The current language is faded,
+      // the one the link switches to is full strength (owner choice, 1 Dec 2026).
+      dir="ltr"
+      className={`flex min-h-11 items-center gap-1 px-1 py-1 text-sm font-semibold transition-colors ${
         dark ? "text-ink hover:text-accent" : "text-paper hover:text-paper/70"
       }`}
     >
-      {other}
+      <span className={current === "en" ? "opacity-50" : undefined}>E</span>
+      <span aria-hidden="true" className="opacity-50">/</span>
+      {/* ع is set larger to look the same size as E. */}
+      <span className={`text-xl leading-none ${current === "ar" ? "opacity-50" : ""}`}>ع</span>
     </Link>
   );
 }
