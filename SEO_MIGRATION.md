@@ -193,10 +193,10 @@ Last updated: 28 Sep 2026.
 
 | Item | Value |
 |---|---|
-| Old site (WordPress, live) | https://mim.archi/ |
-| New build (this repo, Next.js 16 + Sanity) | Vercel previews: `mimar-website-rho.vercel.app` (audit), `mimarwebsitears.vercel.app` (PDF plan) |
-| Production host after cutover | `https://mim.archi` (HTTPS, non-www), same domain → no GSC Change of Address |
-| Preview indexing | `next.config.mjs` sends `X-Robots-Tag: noindex, nofollow` on `*.vercel.app` — keep it |
+| Old site (WordPress) | Replaced: https://mim.archi/ now serves this repo (checked 30 Nov 2026). §2a describes the earlier old-vs-preview check |
+| New build (this repo, Next.js 16 + Sanity) | Live on Hostinger (LiteSpeed). The `*.vercel.app` addresses in this file were earlier previews. The `/portal` app is separate and still proxied from Vercel (`next.config.mjs`) |
+| Production host | Hostinger, serving `https://mim.archi` (HTTPS, non-www), same domain → no GSC Change of Address |
+| Preview indexing | `next.config.mjs` sends `X-Robots-Tag: noindex, nofollow` on `*.hostingersite.com` and `*.vercel.app` — keep both |
 | GSC baseline (16 mo) | 2.6K clicks, 589K impressions, avg pos 34.8 |
 | #1 asset | Homepage `/` — 1,814 clicks / ~200K impressions (the large majority of page-level clicks) |
 | Index pollution | 3.53K indexed vs **4.41M not indexed**; 4,217 5xx; huge spam `/shop/` + `parkviewcity.mim.archi` footprint |
@@ -320,7 +320,7 @@ Current redirects already cover most legacy paths. These are the mismatches the 
 | `/tours/serenetower/*`, `/tours/oliviaresidences/*`, `/tours/parkone/*`, `/tours/foodpanda` | `/services/web-tours` | Map individually to a matching project if one exists, else web-tours |
 | `/events` | none (404) | `/expos` |
 | `/storage/2021/11/mimAR-Studios-Company-Profile.pdf` | Done 29 Sep: 200, file in `public/storage/...` (the owner's 2026 company profile, 4.8 MB) | Keep. The old 100 MB copy was git-ignored and never deployed; it was moved out of the repo |
-| `/wp-content/uploads/2021/11/mimAR-Studios-Company-Profile.pdf` | Rewrite to the `/storage/...` file (200 locally) | **Owner action:** Vercel's firewall still answers `/wp-content/*` with 403 (`X-Vercel-Mitigated: deny`) before the app runs. Allow this exact path in the Vercel project's Firewall settings |
+| `/wp-content/uploads/2021/11/mimAR-Studios-Company-Profile.pdf` | Rewrite to the `/storage/...` file; 200 on the live site (30 Nov 2026) | Keep. The earlier 403 came from Vercel's firewall and ended with the move to Hostinger |
 | `/1bed` | 404 | Decide: map to a tour/project or leave 404 |
 
 Redirect rules:
