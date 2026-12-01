@@ -382,6 +382,8 @@ Also check rendered HTML for exactly one canonical, one H1, the intended title/d
 - Blog articles → one relevant service + 1–3 related articles.
 - All nav/footer/CTA links point at final URLs directly (no reliance on redirects).
 
+**Blog discovery (1 Dec 2026, owner request).** None of six recent posts was indexed. Added: RSS feeds `/feed.xml` and `/ar/feed.xml` (also listed in robots.txt; submit once in Search Console as sitemaps); a "Latest articles" block (three newest) on the home, services and country pages in both languages; IndexNow pings on publish, edit, unpublish and delete (`src/lib/indexnow.ts`, key file in `public/`; Bing and Yandex only, not Google).
+
 ## 10. Out of scope for code (owner/SEO team tasks)
 
 Old-server security audit and DNS cleanup (`parkviewcity`, `3d`, `autonav`, `stage`, `dev` subdomains), GSC sitemap submission and monitoring, backlink/profile updates (chapals.com, hajvairydevelopers.com, Behance, LinkedIn…), disavow decisions, launch-day runbook.

@@ -14,6 +14,7 @@ import { getProjects } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { localizeProjects, localizedFaqs, localizedSiteMeta } from "@/lib/localized-site";
 import { getDictionary } from "@/i18n/dictionaries";
+import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 const meta = localizedSiteMeta("ar");
 
@@ -41,6 +42,8 @@ export default async function ArabicHome() {
       <TeamStats lang="ar" dict={dict} />
       <GlobalFootprint lang="ar" />
       <FaqSection items={localizedFaqs("ar")} lang="ar" dict={dict} />
+      <LatestArticles lang="ar" />
+
       <ContactCta lang="ar" dict={dict} content={dict.homeContactCta} />
     </>
   );

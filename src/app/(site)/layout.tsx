@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <head>
+        <link rel="alternate" type="application/rss+xml" title="Mimar Studios Blog" href="/feed.xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLd)} />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">

@@ -47,6 +47,7 @@ export default function ArabicRootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="ar" dir="rtl" className="h-full antialiased">
       <head>
+        <link rel="alternate" type="application/rss+xml" title="مدونة استوديوهات معمار" href="/ar/feed.xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLdAr)} />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">

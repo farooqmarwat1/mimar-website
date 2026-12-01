@@ -25,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
     // The CRM portal (a separate app proxied under /portal, see next.config.mjs)
     // publishes its own sitemap; list it here so crawlers can find it.
     // No `host` line: it is a Yandex-only directive that Google and Bing ignore.
-    sitemap: [`${siteConfig.url}/sitemap.xml`, `${siteConfig.url}/portal/sitemap.xml`],
+    sitemap: [`${siteConfig.url}/sitemap.xml`, `${siteConfig.url}/feed.xml`, `${siteConfig.url}/ar/feed.xml`, `${siteConfig.url}/portal/sitemap.xml`],
   };
 }

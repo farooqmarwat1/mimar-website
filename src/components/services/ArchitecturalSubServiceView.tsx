@@ -19,6 +19,7 @@ import { localizeProject } from "@/lib/localized-site";
 import { jsonLdScript, buildMetadata } from "@/lib/seo";
 import { projects } from "@/lib/site-config";
 import { projectCoverAlt } from "@/lib/project-alt";
+import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 export function architecturalSubServiceMetadata(slug: string, lang: Locale = "en"): Metadata {
   const base = architecturalSubServices[slug];
@@ -131,6 +132,8 @@ export default function ArchitecturalSubServiceView({ service: baseService, lang
         primaryHref={service.cta.primaryHref}
         bordered={false}
       />
+
+      <LatestArticles lang={lang} />
 
       <BackToService lang={lang} parentSlug={architecturalDesignSlug} />
     </article>
