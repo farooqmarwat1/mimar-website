@@ -166,6 +166,7 @@ const en = {
     minRead: "min read",
     inThisArticle: "In this article",
     keepReading: "Keep reading",
+    latestArticles: "Latest articles",
     allArticles: "All articles",
     sidebarTitle: "Need renders for your project?",
     sidebarBody: "We reply within one working day.",

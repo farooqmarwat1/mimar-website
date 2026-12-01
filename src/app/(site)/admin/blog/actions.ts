@@ -24,6 +24,7 @@ import {
 } from "@/lib/posts";
 import { articleSlug, slugify } from "@/lib/slug";
 import { coverObjectPath, deleteCover } from "@/lib/storage";
+import { articleUrls, pingIndexNow } from "@/lib/indexnow";
 import { blogCategories } from "@/lib/legacy-seo";
 import { libraryCover } from "@/lib/blog-covers";
 import { AUTHORS, isAuthorSlug } from "@/lib/authors";
@@ -61,6 +62,8 @@ function pagePaths(path: string) {
     `/ar${path}`,
     "/sitemap.xml",
     "/llms.txt",
+    "/feed.xml",
+    "/ar/feed.xml",
   ];
 }
 
@@ -85,13 +88,21 @@ function revalidateBlogLater(path: string) {
   }
 }
 
+/** Tells IndexNow engines once the response has been sent (publish, edit, unpublish or delete). */
+function pingAfter(path: string, hasArabic: boolean) {
+  after(() => pingIndexNow(articleUrls(path, hasArabic)));
+}
+
 /** Writes or refreshes the Arabic version once the response has been sent. Drafts are translated when published. */
 function translateAfterSave(post: { id: string; path: string; status: PostStatus }) {
   if (post.status !== "published" || !aiConfigured()) return;
   after(async () => {
     try {
       const result = await ensureArabic(post.id);
-      if (result.status === "translated") revalidateBlogLater(post.path);
+      if (result.status === "translated") {
+        revalidateBlogLater(post.path);
+        await pingIndexNow(articleUrls(post.path, true));
+      }
     } catch (err) {
       console.error("[blog] Arabic version failed:", err instanceof Error ? err.message : err);
     }
@@ -197,6 +208,8 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
   // The cover was replaced or removed: its old file is no longer referenced.
   if (existing?.coverImage?.url && existing.coverImage.url !== coverImage?.url) await deleteCover(existing.coverImage.url);
   revalidateBlog(path);
+  // A draft that was never live has nothing to announce.
+  if (status === "published" || existing?.status === "published") pingAfter(path, Boolean(existing?.ar));
   translateAfterSave({ id: savedId, path, status });
 
   if (!id) redirect(`/admin/blog/${savedId}?saved=1`);
@@ -239,6 +252,7 @@ export async function setPostStatusAction(formData: FormData) {
   });
   revalidateBlog(post.path);
   revalidatePath("/admin/blog");
+  if (status.data === "published" || post.status === "published") pingAfter(post.path, Boolean(post.ar));
   translateAfterSave({ id, path: post.path, status: status.data });
 }
 
@@ -263,6 +277,7 @@ export async function deletePostAction(formData: FormData) {
   await deletePost(id);
   await deleteCover(post.coverImage?.url);
   revalidateBlog(post.path);
+  if (post.status === "published") pingAfter(post.path, Boolean(post.ar));
   redirect("/admin/blog");
 }
 

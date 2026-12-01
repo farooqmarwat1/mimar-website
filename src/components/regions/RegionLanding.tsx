@@ -14,6 +14,7 @@ import { localizeProject, localizedStats } from "@/lib/localized-site";
 import { developmentsAr, deliveredAr, localizeRegion, officesAr, regionUi } from "@/lib/ar/regions.ar";
 import { projectCoverAlt } from "@/lib/project-alt";
 import { linkedText } from "@/components/ui/LinkedText";
+import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 /**
  * "Global offices" is dropped here: it is a company-wide figure that says
@@ -382,6 +383,8 @@ export default function RegionLanding({ region: englishRegion, lang = "en" }: { 
       />
 
       {/* The site's standard closing CTA - same component every other page uses */}
+      <LatestArticles lang={lang} />
+
       <ContactCta lang={lang} dict={dict} />
     </>
   );

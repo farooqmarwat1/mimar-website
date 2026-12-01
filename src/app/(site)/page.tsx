@@ -15,6 +15,7 @@ import { faqs } from "@/lib/site-config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { buildMetadata } from "@/lib/seo";
 import { localizedSiteMeta } from "@/lib/localized-site";
+import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 const meta = localizedSiteMeta("en");
 
@@ -49,6 +50,8 @@ export default async function Home() {
       <TeamStats dict={dict} />
       <GlobalFootprint />
       <FaqSection items={faqs} dict={dict} />
+      <LatestArticles />
+
       <ContactCta dict={dict} content={dict.homeContactCta} />
     </>
   );

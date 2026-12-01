@@ -14,6 +14,7 @@ import { localizeLegacyServicePage } from "@/lib/ar/localized-sub-services";
 import type { LegacyServiceImage, LegacyServicePage as LegacyServicePageData } from "@/lib/legacy-service-pages";
 import { buildMetadata, jsonLdScript } from "@/lib/seo";
 import { serviceImageAlt } from "@/lib/service-alt";
+import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 export function legacyServiceMetadata(basePage: LegacyServicePageData, lang: Locale = "en"): Metadata {
   const page = localizeLegacyServicePage(basePage, lang);
@@ -150,6 +151,8 @@ export default function LegacyServicePage({ page: basePage, lang = "en" }: { pag
       ))}
 
       <ConsultationCta lang={lang} heading={page.cta.heading} body={page.cta.body} bordered />
+
+      <LatestArticles lang={lang} />
 
       <BackToService
         lang={lang}

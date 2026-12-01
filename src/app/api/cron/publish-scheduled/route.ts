@@ -2,6 +2,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { ensureArabic } from "@/lib/ai/translate-post";
 import { blogRecipients, cronAuthorized, escapeHtml } from "@/lib/cron";
 import { adminDb, isFirebaseConfigured } from "@/lib/firebase/admin";
+import { articleUrls, pingIndexNow } from "@/lib/indexnow";
 import { getMailer } from "@/lib/mailer";
 import { checkPost } from "@/lib/post-validation";
 import { POSTS_TAG, listScheduledDrafts, savePost, type Post } from "@/lib/posts";
@@ -20,7 +21,7 @@ import { siteConfig } from "@/lib/site-config";
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
-const pagePaths = (path: string) => ["/blog", "/ar/blog", path, `/ar${path}`, "/sitemap.xml", "/llms.txt"];
+const pagePaths = (path: string) => ["/blog", "/ar/blog", path, `/ar${path}`, "/sitemap.xml", "/llms.txt", "/feed.xml", "/ar/feed.xml"];
 
 function refresh(path: string) {
   revalidateTag(POSTS_TAG, { expire: 0 });
@@ -76,12 +77,14 @@ async function publish(post: Post, now: Date): Promise<Post> {
   const published: Omit<Post, "id"> = { ...rest, status: "published", publishedAt: post.publishedAt ?? now.toISOString(), updatedAt: now.toISOString(), updatedBy: "weekday schedule" };
   await savePost(id, published);
   // The Arabic version goes live with the English one; a failure is retried when anyone saves the post.
+  let hasArabic = Boolean(post.ar);
   try {
-    await ensureArabic(id);
+    if ((await ensureArabic(id)).status !== "skipped") hasArabic = true;
   } catch (err) {
     console.error("[publish-scheduled] Arabic version failed:", err instanceof Error ? err.message : err);
   }
   refresh(post.path);
+  await pingIndexNow(articleUrls(post.path, hasArabic));
   return { ...published, id };
 }
 

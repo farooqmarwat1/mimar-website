@@ -16,6 +16,51 @@ function thumbnail(article: SiteArticle, lang: Locale): { src: string; alt: stri
   return image && image.type === "img" ? { src: image.src, alt: image.alt } : undefined;
 }
 
+function ArticleCards({ articles, lang }: { articles: SiteArticle[]; lang: Locale }) {
+  return (
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {articles.map((article) => {
+        const image = thumbnail(article, lang);
+        return (
+          <li key={article.path}>
+            <Link href={localeHref(lang, article.path)} className="group block">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-line">
+                {image && <Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
+              </div>
+              <p className="mt-4 text-lg font-medium leading-snug tracking-tight group-hover:text-accent rtl:tracking-normal">{localizeDigits(article.title, lang)}</p>
+              <p className="mt-2 line-clamp-2 text-sm text-muted">{localizeDigits(article.description, lang)}</p>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * The three newest articles, on the home, service and country pages, so every new post is linked from
+ * pages Google already crawls (1 Dec 2026: none of six recent posts was indexed).
+ */
+export async function LatestArticles({ lang = "en" }: { lang?: Locale }) {
+  const copy = getDictionary(lang).legacyArticle;
+  const picks = (await getBlogEntries())
+    .filter((entry) => lang !== "ar" || entry.titleAr !== undefined)
+    .sort((a, b) => b.published.localeCompare(a.published))
+    .slice(0, 3);
+  const articles = (await Promise.all(picks.map((entry) => getBlogArticle(entry.path, lang)))).filter((item): item is SiteArticle => item !== null);
+  if (articles.length === 0) return null;
+
+  return (
+    <section aria-labelledby="latest-articles-heading" className="container-page py-16 md:py-28">
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h2 id="latest-articles-heading" className="text-[1.75rem] font-medium tracking-[-.025em] rtl:tracking-normal">{copy.latestArticles}</h2>
+        <Link href={localeHref(lang, "/blog")} className="text-sm underline underline-offset-4 hover:text-accent">{copy.allArticles}</Link>
+      </div>
+      <ArticleCards articles={articles} lang={lang} />
+    </section>
+  );
+}
+
 /** "Keep reading": three other articles, from the same category first, then the newest. */
 export async function KeepReading({ page, lang }: { page: SiteArticle; lang: Locale }) {
   const copy = getDictionary(lang).legacyArticle;
@@ -31,22 +76,7 @@ export async function KeepReading({ page, lang }: { page: SiteArticle; lang: Loc
         <h2 id="keep-reading-heading" className="text-[1.75rem] font-medium tracking-[-.025em] rtl:tracking-normal">{copy.keepReading}</h2>
         <Link href={localeHref(lang, "/blog")} className="text-sm underline underline-offset-4 hover:text-accent">{copy.allArticles}</Link>
       </div>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {articles.map((article) => {
-          const image = thumbnail(article, lang);
-          return (
-            <li key={article.path}>
-              <Link href={localeHref(lang, article.path)} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-line">
-                  {image && <Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
-                </div>
-                <p className="mt-4 text-lg font-medium leading-snug tracking-tight group-hover:text-accent rtl:tracking-normal">{localizeDigits(article.title, lang)}</p>
-                <p className="mt-2 line-clamp-2 text-sm text-muted">{localizeDigits(article.description, lang)}</p>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <ArticleCards articles={articles} lang={lang} />
     </section>
   );
 }

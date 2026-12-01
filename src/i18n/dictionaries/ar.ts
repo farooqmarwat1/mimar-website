@@ -156,6 +156,7 @@ const ar: Dictionary = {
     minRead: "دقائق للقراءة",
     inThisArticle: "في هذا المقال",
     keepReading: "اقرأ أيضاً",
+    latestArticles: "أحدث المقالات",
     allArticles: "كل المقالات",
     sidebarTitle: "هل تحتاج إلى رندر لمشروعك؟",
     sidebarBody: "نرد خلال يوم عمل واحد.",
