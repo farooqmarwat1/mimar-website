@@ -55,7 +55,7 @@ export const blogCategories: BlogCategory[] = [
     headingLead: "3D Visualization",
     headingAccent: "Articles",
     seoTitle: "3d Visualization - mimAR",
-    metaDescription: "Virtual reality and augmented reality have become highly influential across several industries. In our 3D Visualization blog section, we’ve discussed all",
+    metaDescription: "Articles on 3D visualization: architectural rendering, walkthroughs, 3D animation and the software behind them, for developers and architects.",
     description: "Virtual reality and augmented reality have become highly influential across several industries. Explore our 3D visualization articles.",
     image: "/services/section-media/rendering-card.webp",
     articlePaths: [
@@ -83,7 +83,7 @@ export const blogCategories: BlogCategory[] = [
     headingLead: "AR & VR",
     headingAccent: "in Real Estate",
     seoTitle: "VR Real Estate - mimAR",
-    metaDescription: "VIRTUAL REALITY AND AUGMENTED REALITY IN REAL ESTATE HAVE BECOME HIGHLY INFLUENTIAL ACROSS SEVERAL INDUSTRIES. USING AR AND VR IN REAL ESTATE WILL LET YOU",
+    metaDescription: "Articles on virtual and augmented reality in real estate: virtual tours, AR vs VR, VR applications and how the metaverse is changing property.",
     description: "Virtual reality and augmented reality in real estate have become highly influential across several industries.",
     image: "/services/section-media/vr-card.webp",
     articlePaths: [
@@ -129,7 +129,7 @@ export const blogCategories: BlogCategory[] = [
     headingLead: "Real Estate",
     headingAccent: "Technology - Proptech",
     seoTitle: "Real Estate Tech - mimAR",
-    metaDescription: "\"Proptech, as we all know, has brought efficiency to the real estate market. Over 70% of companies in the real estate industry use technology to increase",
+    metaDescription: "Articles on real estate technology (PropTech): the software, 3D tools and digital marketing that help developers present and sell property.",
     description: "Proptech brings efficiency to real estate. Explore how technology helps developers present and sell property.",
     image: "/services/section-media/property-card.webp",
     articlePaths: [
@@ -146,6 +146,15 @@ export const blogCategories: BlogCategory[] = [
     ],
   },
 ];
+
+/**
+ * An article's blog categories, in blogCategories order: the ones it carries (Firestore), else the
+ * categories whose article list holds its path (the built-in copies carry none).
+ */
+export function articleCategories(article: { path: string; categories?: string[] }): string[] {
+  if (article.categories?.length) return article.categories;
+  return blogCategories.filter((category) => category.articlePaths.includes(article.path)).map((category) => category.slug);
+}
 
 export function getArticlesForCategory(categorySlug: string) {
   const category = blogCategories.find((c) => c.slug === categorySlug);

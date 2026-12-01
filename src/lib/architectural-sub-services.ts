@@ -99,7 +99,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
   "urban-planning": {
     slug: "urban-planning",
     seoTitle: "Urban Planning - mimAR",
-    seoDescription: "At mimAR, our urban planning services are dedicated to creating well-organized, sustainable, and livable communities that balance growth with environmental responsibility.",
+    seoDescription: "Urban planning services for well-organized, sustainable and livable communities that balance growth with environmental responsibility.",
     title: "Urban Planning",
     tagline: "Shaping Sustainable and Livable Communities",
     intro: [
@@ -128,7 +128,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
   "smart-topography-survey": {
     slug: "smart-topography-survey",
     seoTitle: "Smart Topography Survey - mimAR",
-    seoDescription: "Precision from the ground up. Leveraging advanced drone technology and LiDAR systems to provide high-fidelity terrain data for informed architectural and urban planning decisions.",
+    seoDescription: "Smart topography surveys with drones and LiDAR: high-fidelity terrain data for informed architectural and urban planning decisions.",
     title: "Smart Topography Survey",
     tagline: "Shaping Designs with Topographic Precision",
     intro: [

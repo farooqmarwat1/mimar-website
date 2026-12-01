@@ -26,6 +26,7 @@ import { articleSlug, slugify } from "@/lib/slug";
 import { coverObjectPath, deleteCover } from "@/lib/storage";
 import { blogCategories } from "@/lib/legacy-seo";
 import { libraryCover } from "@/lib/blog-covers";
+import { AUTHORS, isAuthorSlug } from "@/lib/authors";
 
 export type PostFormState = {
   error?: string;
@@ -148,6 +149,9 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
   const chosen = [...new Set(formData.getAll("categories").map(String))].filter((value) => blogCategories.some((category) => category.slug === value));
   // New posts have one main category; imported articles keep the (several or no) categories the old site gave them.
   const categories = existing?.legacy ? chosen : chosen.slice(0, 1);
+  // A writer from src/lib/authors.ts, or none ("Automatic"): the byline then follows the category.
+  const pickedAuthor = String(formData.get("author") ?? "");
+  const author = isAuthorSlug(pickedAuthor) && AUTHORS[pickedAuthor].writes ? pickedAuthor : undefined;
   const seoTitle = input.seoTitle || input.title;
   const knownCover = libraryCover(input.coverUrl);
   const coverImage = input.coverUrl ? { ...knownCover, url: input.coverUrl, alt: input.coverAlt } : undefined;
@@ -174,6 +178,7 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
     keywords: parseList(input.keywords),
     geoTerms: parseList(input.geoTerms),
     categories,
+    author,
     blocks,
     faq,
     coverImage,

@@ -7,6 +7,7 @@ import { adminDb } from "@/lib/firebase/admin";
 import type { ArticleBlock } from "@/lib/content-blocks";
 import { blogCategories, getLegacySeoPage, type LegacySeoPage } from "@/lib/legacy-seo";
 import type { Locale } from "@/i18n/config";
+import { isAuthorSlug, type AuthorSlug } from "@/lib/authors";
 
 /**
  * Every article on the site lives in Firestore (collection `sitePosts`) and is
@@ -64,6 +65,8 @@ export type Post = {
   geoTerms: string[];
   /** blogCategories[].slug values the article is listed under. */
   categories: string[];
+  /** The writer credited in the byline (src/lib/authors.ts). Unset: chosen by category. */
+  author?: AuthorSlug;
   blocks: ArticleBlock[];
   faq: FaqItem[];
   coverImage?: BlogCover;
@@ -98,6 +101,8 @@ export type SiteArticle = LegacySeoPage & {
   sources?: SourceItem[];
   categories?: string[];
   geoTerms?: string[];
+  /** Writer chosen in /admin; without it the byline is decided by category (articleWriter). */
+  author?: AuthorSlug;
   /** True for articles written in the portal (not the migrated WordPress ones, whose markup is kept exactly). */
   isPost?: true;
   /** An Arabic version exists at /ar/<path>. */
@@ -157,6 +162,7 @@ export function articleFromPost(post: Post, lang: Locale = "en"): SiteArticle | 
       : undefined,
     sources: post.sources.length ? post.sources : undefined,
     categories: post.categories,
+    author: isAuthorSlug(post.author) ? post.author : undefined,
     geoTerms: ar?.geoTerms?.length === post.geoTerms.length && ar.geoTerms.length ? ar.geoTerms : post.geoTerms,
     isPost: post.legacy ? undefined : true,
     hasAr: Boolean(post.ar),

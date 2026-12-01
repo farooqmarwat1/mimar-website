@@ -27,12 +27,13 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
     keywords: ["interactive services", "VR tours", "web tours", "augmented reality real estate", "virtual reality architecture"],
   },
   "vr-360-tours": {
-    title: "VR 360 Tours for Real Estate | Mimar",
+    // Full brand ending where it fits 60 characters (1 Dec 2026, owner: consistent "| Mimar Studios").
+    title: "VR 360 Tours for Real Estate | Mimar Studios",
     description: "Immersive VR experiences and 360 virtual tours that help buyers, developers and design teams explore property before it is built.",
     keywords: ["VR 360 tours", "VR real estate", "360 virtual tour", "virtual reality architecture", "interactive services"],
   },
   "web-tours": {
-    title: "Web Tours - 360 Virtual Tours for Real Estate | Mimar Studios",
+    title: "Web Tours: 360 Virtual Tours for Real Estate | Mimar Studios",
     description: "Browser-based web tours with hotspots, floor-plan navigation and device-friendly property exploration.",
     keywords: ["web tours", "Web 360", "real estate virtual tour", "360 property tour", "virtual apartment tour"],
   },

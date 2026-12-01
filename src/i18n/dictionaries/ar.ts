@@ -147,6 +147,9 @@ const ar: Dictionary = {
   },
   legacyArticle: {
     publishedBy: "نُشر بواسطة استوديوهات معمار",
+    // "بقلم" and "مراجعة" carry no gender, so nothing is assumed about the writer or reviewer.
+    by: "بقلم",
+    reviewedBy: "مراجعة",
     studioLine: "استوديوهات معمار [شركة عمارة وتصور ثلاثي الأبعاد](/) تعمل مع المطورين في الولايات المتحدة والخليج وباكستان.",
     home: "الرئيسية",
     updated: "آخر تحديث",

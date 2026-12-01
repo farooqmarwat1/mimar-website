@@ -13,6 +13,7 @@ import { legacyCategories, legacyCategoryPath } from "@/lib/legacy-categories";
 import { regionList } from "@/lib/regions";
 import { getOpenJobs } from "@/lib/jobs";
 import { localeHref } from "@/i18n/config";
+import { AUTHOR_SLUGS, authorPath } from "@/lib/authors";
 
 // Open careers pages and blog articles come from Firestore; admin edits refresh this immediately, hourly is the safety net.
 export const revalidate = 3600;
@@ -133,7 +134,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const allRoutes = [...staticRoutes, ...jobRoutes, ...articleRoutes, ...blogCategoryRoutes, ...projectRoutes, ...serviceRoutes, ...architecturalSubServiceRoutes, ...threeDVisualizationSubServiceRoutes, ...brandingMarketingSubServiceRoutes, ...legacyServiceRoutes, ...regionRoutes];
+  // Blog author pages (src/lib/authors.ts), linked from every article's byline.
+  const authorRoutes: MetadataRoute.Sitemap = AUTHOR_SLUGS.map((slug) => ({
+    url: siteUrl(authorPath(slug)),
+    changeFrequency: "monthly",
+    priority: 0.4,
+  }));
+
+  const allRoutes = [...staticRoutes, ...jobRoutes, ...articleRoutes, ...blogCategoryRoutes, ...authorRoutes, ...projectRoutes, ...serviceRoutes, ...architecturalSubServiceRoutes, ...threeDVisualizationSubServiceRoutes, ...brandingMarketingSubServiceRoutes, ...legacyServiceRoutes, ...regionRoutes];
 
   // Some sub-service slugs (e.g. cinematics) exist both in the flat `services`
   // list, for servicePath()-driven surfaces like the contact form and llms.txt,

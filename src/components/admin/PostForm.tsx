@@ -6,6 +6,7 @@ import { savePostAction, type PostFormState } from "@/app/(site)/admin/blog/acti
 import BlockEditor from "@/components/admin/BlockEditor";
 import { cardClass, fieldClass, hintClass, labelClass, primaryButtonClass, secondaryButtonClass, textareaClass } from "@/components/admin/styles";
 import { selectBlogCover } from "@/lib/blog-covers";
+import { AUTHORS, REVIEWER, WRITERS } from "@/lib/authors";
 
 export type PostFormInitial = {
   id?: string;
@@ -18,6 +19,8 @@ export type PostFormInitial = {
   seoTitle: string;
   description: string;
   categories: string[];
+  /** Writer slug (src/lib/authors.ts), or "" to credit by category. */
+  author: string;
   keywords: string;
   geoTerms: string;
   body: string;
@@ -68,7 +71,7 @@ async function compressToWebp(file: File): Promise<Blob> {
 
 export default function PostForm({ initial, categories, saved }: { initial: PostFormInitial; categories: CategoryOption[]; saved?: boolean }) {
   const [state, action, pending] = useActionState<PostFormState, FormData>(savePostAction, {});
-  const v = (key: Exclude<keyof PostFormInitial, "categories" | "notes" | "legacy" | "slugLocked">) => state.values?.[key] ?? String(initial[key] ?? "");
+  const v = (key: Exclude<keyof PostFormInitial, "categories" | "notes" | "legacy" | "slugLocked" | "author">) => state.values?.[key] ?? String(initial[key] ?? "");
   const err = (key: string) => state.fieldErrors?.[key];
 
   const [title, setTitle] = useState(v("title"));
@@ -290,6 +293,19 @@ export default function PostForm({ initial, categories, saved }: { initial: Post
             </span>
             {err("category") && <span className="text-xs text-accent">{err("category")}</span>}
           </fieldset>
+          <Field
+            label="Author"
+            hint={`Shown under the title as "By … · Reviewed by ${AUTHORS[REVIEWER].name.en}" and linked to the author's page. Automatic: Farooq for real estate tech and AR/VR, Rabia for 3D visualization and architecture.`}
+          >
+            <select name="author" defaultValue={initial.author} className={fieldClass}>
+              <option value="">Automatic (by category)</option>
+              {WRITERS.map((slug) => (
+                <option key={slug} value={slug}>
+                  {AUTHORS[slug].name.en}, {AUTHORS[slug].role.en}
+                </option>
+              ))}
+            </select>
+          </Field>
           {initial.slugLocked ? (
             <p className="self-end pb-2 text-sm text-muted">
               <strong className="text-ink">{initial.path}</strong> · locked because this post has been public.

@@ -155,6 +155,9 @@ const en = {
   },
   legacyArticle: {
     publishedBy: "Published by Mimar Studios",
+    // Byline under the title (1 Dec 2026): "By Rabia · Reviewed by Misha", each name links to its page.
+    by: "By",
+    reviewedBy: "Reviewed by",
     // One line above the closing banner on every article: a keyword link back to the home page.
     studioLine: "Mimar Studios is a [3D architecture firm](/) working with developers in the USA, the Gulf and Pakistan.",
     // Article page layout (30 Nov 2026 redesign).

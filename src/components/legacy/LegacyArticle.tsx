@@ -12,6 +12,8 @@ import { blogUi, localizeBlogCategory } from "@/lib/ar/blog-ui";
 import { blogCategories } from "@/lib/legacy-seo";
 import { RENDER_ALT } from "@/lib/render-alt";
 import { ARTICLE_COVERS } from "@/lib/article-images";
+import { REVIEWER, authorName, authorPath } from "@/lib/authors";
+import { pageWriter } from "@/lib/blog-seo";
 
 // Inline `[label](/path)` links and `**bold**`. Text with neither is returned as the bare string, so
 // its markup is unchanged. Arabic digits are applied to the visible text only, after the links are
@@ -101,6 +103,7 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
   const words = page.blocks.reduce((total, block) => total + ("text" in block ? block.text.split(/\s+/).filter(Boolean).length : 0), 0);
   const minutes = Math.max(1, Math.round(words / 200));
   const updated = formatDate(page.modified || page.published, lang);
+  const writer = pageWriter(page);
 
   const sectionList = (
     <ol className="grid gap-1 border-s border-line">
@@ -140,7 +143,20 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
             {show(page.title)}
           </h1>
           <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-paper/80">
-            <span className="font-medium text-paper">{copy.publishedBy}</span>
+            {/* Byline (1 Dec 2026): the writer, and the General Manager who reviews every article. */}
+            <span>
+              {copy.by}{" "}
+              <Link href={localeHref(lang, authorPath(writer))} rel="author" className="font-medium text-paper underline-offset-4 hover:text-accent hover:underline">
+                {authorName(writer, lang)}
+              </Link>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {copy.reviewedBy}{" "}
+              <Link href={localeHref(lang, authorPath(REVIEWER))} className="font-medium text-paper underline-offset-4 hover:text-accent hover:underline">
+                {authorName(REVIEWER, lang)}
+              </Link>
+            </span>
             {updated && (
               <>
                 <span aria-hidden="true">·</span>
