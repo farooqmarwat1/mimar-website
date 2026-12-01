@@ -48,7 +48,12 @@ test('blog image metadata uses absolute URLs, correct dimensions, alt text and a
   assert.equal(metadata.openGraph.images[0].width, cover.width);
   assert.equal(schema['@type'], 'BlogPosting'); assert.equal(schema.image.url, 'https://mim.archi' + cover.url);
   assert.equal(schema.image.caption, cover.alt); assert.equal(schema.citation[0].url, page.sources[0].url);
-  assert.equal(blog.blogMetadata({ ...page, isPost: undefined }).openGraph.type, 'website');
+  // A migrated article (no admin cover) is an article too, and shares its first body image
+  // instead of the site-wide OG image (SEO check, 1 Dec 2026).
+  const migrated = { ...page, isPost: undefined, cover: undefined, blocks: [{ type: 'img', src: '/blog/x/image-1.jpg', alt: 'A render', width: 800, height: 500 }] };
+  assert.equal(blog.blogMetadata(migrated).openGraph.type, 'article');
+  assert.equal(blog.blogMetadata(migrated).openGraph.images[0].url, 'https://mim.archi/blog/x/image-1.jpg');
+  assert.equal(blog.articleStructuredData(migrated)[1].image, 'https://mim.archi/blog/x/image-1.jpg');
   assert.equal(schema.contentLocation[0].name, 'Dubai'); assert.equal(schema.articleSection, '3D Visualization'); assert.equal(schema.inLanguage, 'en-US');
 });
 test('merged Firebase parser accepts quoted PEM and complete service-account JSON', () => {

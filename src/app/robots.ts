@@ -13,17 +13,18 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/", disallow: blocked },
       // Explicitly welcome AI/answer-engine crawlers (GEO) - same access as
       // regular search bots, since llms.txt + JSON-LD is written for them.
-      { userAgent: "GPTBot", allow: "/", disallow: ["/admin"] },
-      { userAgent: "OAI-SearchBot", allow: "/", disallow: ["/admin"] },
-      { userAgent: "ChatGPT-User", allow: "/", disallow: ["/admin"] },
-      { userAgent: "PerplexityBot", allow: "/", disallow: ["/admin"] },
-      { userAgent: "ClaudeBot", allow: "/", disallow: ["/admin"] },
-      { userAgent: "Google-Extended", allow: "/", disallow: ["/admin"] },
-      { userAgent: "CCBot", allow: "/", disallow: ["/admin"] },
+      // Same blocked list as "*" (the comment above): these groups used to block only /admin.
+      { userAgent: "GPTBot", allow: "/", disallow: blocked },
+      { userAgent: "OAI-SearchBot", allow: "/", disallow: blocked },
+      { userAgent: "ChatGPT-User", allow: "/", disallow: blocked },
+      { userAgent: "PerplexityBot", allow: "/", disallow: blocked },
+      { userAgent: "ClaudeBot", allow: "/", disallow: blocked },
+      { userAgent: "Google-Extended", allow: "/", disallow: blocked },
+      { userAgent: "CCBot", allow: "/", disallow: blocked },
     ],
     // The CRM portal (a separate app proxied under /portal, see next.config.mjs)
     // publishes its own sitemap; list it here so crawlers can find it.
+    // No `host` line: it is a Yandex-only directive that Google and Bing ignore.
     sitemap: [`${siteConfig.url}/sitemap.xml`, `${siteConfig.url}/portal/sitemap.xml`],
-    host: siteConfig.url,
   };
 }
