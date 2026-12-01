@@ -8,6 +8,8 @@ import ThankYouView from "@/components/pages/ThankYouView";
 export const metadata: Metadata = {
   title: "Thank You | Mimar Studios",
   robots: { index: false, follow: true },
+  // No inherited home-page canonical: noindex plus a canonical to / were mixed signals.
+  alternates: { canonical: null },
 };
 
 export default function ThankYouPage() {

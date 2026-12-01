@@ -6,6 +6,7 @@ import { thankYouContent } from "@/content/pages/contact";
 export const metadata: Metadata = {
   title: thankYouContent.ar.title,
   robots: { index: false, follow: true },
+  alternates: { canonical: null },
 };
 
 export default function ArabicThankYouPage() {

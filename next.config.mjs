@@ -232,6 +232,8 @@ const nextConfig = {
       { source: "/1bed", destination: "/tours/the360residences/one-bed", permanent: true },
       { source: "/360-2bed", destination: "/tours/the360residences/two-bed", permanent: true },
       { source: "/profile", destination: "/about-us", permanent: true },
+      // The old WordPress /events/ page; SEO_MIGRATION.md §5 maps it to the Expos page.
+      { source: "/events", destination: "/expos", permanent: true },
       { source: "/magnetic-field-of-solenoid", destination: "/services/interactive-services/vr-360-tours", permanent: true },
       { source: "/galvanic-cell", destination: "/services/interactive-services/vr-360-tours", permanent: true },
       // Restored 360 tours are served from public/tours/* (see rewrites below);
@@ -250,13 +252,20 @@ const nextConfig = {
       { source: "/blog/top-7-elements-of-interior-design", destination: "/blog/elements-in-interior-design", permanent: true },
       { source: "/blog/best-ways-to-sell-your-real-estate", destination: "/technology/best-ways-to-sell-your-real-estate", permanent: true },
     ];
+    const www = [{ type: "host", value: "www.mim.archi" }];
     return [
+      // www -> apex in one hop. A page path goes straight to its slash URL: with a single
+      // "/:path*" rule, https://www.mim.archi/about-us/ went to https://mim.archi/about-us and
+      // then took a second hop to /about-us/. Files and the no-slash paths of NO_SLASH_PREFIX
+      // (src/lib/trailing-slash.ts) keep their exact form through the last rule.
+      { source: "/", has: www, destination: "https://mim.archi/", permanent: true },
       {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.mim.archi" }],
-        destination: "https://mim.archi/:path*",
+        source: "/:path((?!(?:api|_next|portal|__|admin|\\.well-known)(?:/|$))(?:.*/)?[^/.]+)",
+        has: www,
+        destination: "https://mim.archi/:path/",
         permanent: true,
       },
+      { source: "/:path*", has: www, destination: "https://mim.archi/:path*", permanent: true },
       // Project renders moved from JPG to WebP (same names, 13 Nov 2026). Old .jpg links that
       // search engines or other sites picked up go to the WebP file. A file, so no trailing slash.
       {

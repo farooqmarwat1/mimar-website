@@ -104,10 +104,13 @@ export default function Header({ lang = "en", dict }: { lang?: Locale; dict: Dic
                 className="absolute inset-0 block"
               >
                 <Image
-                  src="/logos/animation-transparent.gif"
+                  // Animated WebP (473 KB) made from the old 2 MB GIF at 4x the shown size.
+                  // Not preloaded (no priority/preload/eager: React preloads eager images),
+                  // so it no longer competes with the hero; it is in the header, so it still
+                  // loads straight away.
+                  src="/logos/animation-transparent.webp"
                   alt={lang === "ar" ? "شعار استوديوهات معمار" : "Mimar Studios logo"}
                   fill
-                  priority
                   unoptimized
                   sizes="144px"
                   className="scale-125 object-contain"
