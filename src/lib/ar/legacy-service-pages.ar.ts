@@ -15,7 +15,7 @@ const moreQuestions = {
 export const legacyServicePagesAr: Record<string, DeepPartial<LegacyServicePage>> = {
   [legacyServicePages.tvCommercials.path]: {
     seoTitle: "الإعلانات التلفزيونية والتجارية - معمار",
-    seoDescription: "لنبنِ هويتك التجارية معاً",
+    seoDescription: "إعلانات تلفزيونية وأفلام ترويجية للمشاريع العقارية تمزج اللقطات الحية بالمشاهد ثلاثية الأبعاد لتسويق مشروعك وبناء علامتك التجارية.",
     keywords: ["إعلانات تلفزيونية", "إعلانات عقارية", "عروض مصوّرة للمشاريع العقارية", "DVC", "إعلانات فيديو"],
     title: "الإعلانات التلفزيونية والتجارية",
     tagline: "لنبنِ هويتك التجارية معاً",
@@ -36,7 +36,7 @@ export const legacyServicePagesAr: Record<string, DeepPartial<LegacyServicePage>
 
   [legacyServicePages.terrainMapping.path]: {
     seoTitle: "رسم خرائط التضاريس - معمار",
-    seoDescription: "رسم الخرائط الطبوغرافية في أرقى صوره!",
+    seoDescription: "رسم خرائط التضاريس بالطائرات المسيّرة يوثّق موقعك ثلاثي الأبعاد: شكله ومصادر المياه والغطاء النباتي والطرق، لقرارات تخطيط أفضل.",
     keywords: ["رسم خرائط التضاريس", "الخرائط الطبوغرافية", "رسم الخرائط بالطائرات المسيّرة", "نموذج تضاريس ثلاثي الأبعاد", "طبوغرافية الموقع"],
     title: "رسم خرائط التضاريس",
     tagline: "رسم الخرائط الطبوغرافية في أرقى صوره!",
@@ -58,7 +58,7 @@ export const legacyServicePagesAr: Record<string, DeepPartial<LegacyServicePage>
 
   [legacyServicePages.threeDOnPlan.path]: {
     seoTitle: "ثلاثي الأبعاد على المخطط - معمار",
-    seoDescription: "نمذجة العقارات بتقنية ثلاثية الأبعاد",
+    seoDescription: "مخططات طوابق ثلاثية الأبعاد يمكنك تدويرها على الهاتف أو الجهاز اللوحي لرؤية تصميم العقار السكني أو التجاري وإمكاناته بوضوح.",
     keywords: ["ثلاثي الأبعاد على المخطط", "مخططات طوابق ثلاثية الأبعاد", "مخطط طابق بالواقع المعزز", "نمذجة العقارات ثلاثية الأبعاد", "تطبيق مخطط طابق تفاعلي"],
     title: "ثلاثي الأبعاد على المخطط",
     tagline: "نمذجة العقارات بتقنية ثلاثية الأبعاد",
@@ -81,7 +81,7 @@ export const legacyServicePagesAr: Record<string, DeepPartial<LegacyServicePage>
 
   [legacyServicePages.threeDOnConstructionSite.path]: {
     seoTitle: "ثلاثي الأبعاد في موقع البناء - معمار",
-    seoDescription: "لنصمم مبناك المستقبلي",
+    seoDescription: "شاهد مبناك المستقبلي ثلاثي الأبعاد فوق موقع البناء على هاتفك أو جهازك اللوحي، لاختبار الأفكار واكتشاف عيوب التصميم وتجنّب التكاليف الزائدة.",
     keywords: ["ثلاثي الأبعاد في موقع البناء", "الواقع المعزز في البناء", "مبنى ثلاثي الأبعاد في الموقع", "معاينة المبنى بالواقع المعزز", "التصور ثلاثي الأبعاد في الموقع"],
     title: "ثلاثي الأبعاد في موقع البناء",
     tagline: "لنصمم مبناك المستقبلي",

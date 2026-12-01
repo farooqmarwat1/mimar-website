@@ -4,7 +4,8 @@ import { unstable_cache } from "next/cache";
 import { adminDb, isFirebaseConfigured } from "@/lib/firebase/admin";
 import { legacyArchivePaths, blogPageSize } from "@/lib/blog-archive";
 import { legacyCategories } from "@/lib/legacy-categories";
-import { blogCategories, getLegacySeoPage, legacySeoPages } from "@/lib/legacy-seo";
+import { articleCategories, blogCategories, getLegacySeoPage, legacySeoPages } from "@/lib/legacy-seo";
+import { AUTHORS, articleWriter, type AuthorSlug } from "@/lib/authors";
 import { cleanArticleText, stripInvisible } from "@/lib/content-blocks";
 import { getLegacySeoPageAr, legacySeoPagesAr } from "@/lib/ar/blog-ar";
 import {
@@ -51,6 +52,8 @@ export type BlogEntry = {
   modified: string;
   legacy: boolean;
   categories: string[];
+  /** Writer chosen in /admin (src/lib/authors.ts); unset means "by category". */
+  author?: string;
   archiveRank?: number;
   categoryRanks: Record<string, number>;
   /** Position in the built-in JSON (migrated articles), to keep a stable order. */
@@ -98,7 +101,7 @@ function staticEntries(): BlogEntry[] {
 
 const INDEX_FIELDS = [
   "slug", "path", "legacy", "title", "description", "publishedAt", "updatedAt", "categories", "category",
-  "archiveRank", "categoryRanks", "ar.title", "ar.description",
+  "archiveRank", "categoryRanks", "ar.title", "ar.description", "author",
 ] as const;
 
 function entryFromDoc(data: FirebaseFirestore.DocumentData): BlogEntry {
@@ -115,6 +118,7 @@ function entryFromDoc(data: FirebaseFirestore.DocumentData): BlogEntry {
     modified: legacyDate(updatedIso > publishedIso ? updatedIso : publishedIso),
     legacy: Boolean(data.legacy),
     categories: data.categories ?? (data.category ? [data.category] : []),
+    author: typeof data.author === "string" ? data.author : undefined,
     archiveRank: typeof data.archiveRank === "number" ? data.archiveRank : undefined,
     categoryRanks: data.categoryRanks ?? {},
     order: legacyOrder.get(path) ?? Number.MAX_SAFE_INTEGER,
@@ -217,6 +221,19 @@ export async function getLegacyCategoryList(slug: string, lang: Locale = "en"): 
     return entry && inLanguage(entry, lang) ? [toItem(entry, lang)] : [];
   });
   return { category, articles };
+}
+
+/**
+ * The published articles on an author page, newest first: the ones a writer is credited with
+ * (articleWriter), or every article for the reviewer.
+ */
+export async function getAuthorArticles(slug: AuthorSlug, lang: Locale = "en"): Promise<(ListItem & { published: string })[]> {
+  const { entries } = await load();
+  return entries
+    .filter((entry) => inLanguage(entry, lang))
+    .filter((entry) => !AUTHORS[slug].writes || articleWriter({ author: entry.author, categories: articleCategories(entry) }) === slug)
+    .sort(newestFirst)
+    .map((entry) => ({ ...toItem(entry, lang), published: entry.published }));
 }
 
 /** Slugs under /blog/ (one segment) that are published, for static generation. */

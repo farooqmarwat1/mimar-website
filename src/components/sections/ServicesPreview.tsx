@@ -161,7 +161,6 @@ export default function ServicesPreview({
                 fill
                 unoptimized
                 sizes="100vw"
-                priority={activeItem === 0}
                 className="object-cover"
               />
             )}

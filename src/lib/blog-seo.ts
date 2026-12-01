@@ -3,10 +3,12 @@ import type { SiteArticle } from "@/lib/posts";
 import { articleJsonLd, breadcrumbJsonLd, buildMetadata, faqJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { blocksToPlainText, stripInlineLinks } from "@/lib/content-blocks";
-import { blogCategories } from "@/lib/legacy-seo";
+import { articleCategories, blogCategories } from "@/lib/legacy-seo";
 import { localeHref } from "@/i18n/config";
 import { blogUi, localizeBlogCategory } from "@/lib/ar/blog-ui";
 import { ARTICLE_COVERS } from "@/lib/article-images";
+import { articleWriter, authorName, authorPath } from "@/lib/authors";
+import { siteUrl } from "@/lib/site-url";
 
 const isoDate = (date: string) => (date ? `${date.replace(" ", "T")}Z` : undefined);
 
@@ -30,6 +32,9 @@ export function articleImage(page: SiteArticle) {
   return { url: new URL(first.src, siteConfig.url).toString(), alt: first.alt, width: first.width, height: first.height };
 }
 
+/** The writer credited in the byline and the schema (src/lib/authors.ts). */
+export const pageWriter = (page: SiteArticle) => articleWriter({ author: page.author, categories: articleCategories(page) });
+
 /**
  * <head> data for an article page in either language. `path` is always the
  * English path; the Arabic page's canonical becomes /ar/..., and the en/ar/x-default
@@ -37,6 +42,8 @@ export function articleImage(page: SiteArticle) {
  */
 export function blogMetadata(page: SiteArticle): Metadata {
   const found = articleImage(page);
+  const writer = pageWriter(page);
+  const writerUrl = siteUrl(localeHref(page.lang, authorPath(writer)));
   const metadata = buildMetadata({
     title: page.seoTitle,
     description: page.description,
@@ -51,11 +58,13 @@ export function blogMetadata(page: SiteArticle): Metadata {
     : undefined;
   return {
     ...metadata,
+    authors: [{ name: authorName(writer, page.lang), url: writerUrl }],
     openGraph: {
       ...metadata.openGraph,
       type: "article",
       publishedTime: isoDate(page.published),
       modifiedTime: isoDate(page.modified),
+      authors: [writerUrl],
       ...(image ? { images: [image] } : {}),
     },
     twitter: { card: "summary_large_image", title: page.seoTitle, description: page.description, ...(image ? { images: [image] } : {}) },
@@ -68,7 +77,7 @@ export function blogPostJsonLd(page: SiteArticle) {
   const section = category ? localizeBlogCategory(category, page.lang).label : undefined;
   const places = (page.geoTerms ?? []).map((name) => ({ "@type": "Place", name }));
   return {
-    ...articleJsonLd({ ...page, image: imageUrl, locale: page.lang }),
+    ...articleJsonLd({ ...page, image: imageUrl, locale: page.lang, writer: pageWriter(page) }),
     "@type": "BlogPosting",
     image: page.cover
       ? { "@type": "ImageObject", url: imageUrl, contentUrl: imageUrl, caption: page.cover.alt, width: page.cover.width, height: page.cover.height }
@@ -102,7 +111,7 @@ export function articleStructuredData(page: SiteArticle) {
             { name: page.title, path: href(page.path) },
           ],
     ),
-    page.isPost ? blogPostJsonLd(page) : articleJsonLd({ ...page, image: articleImage(page)?.url, locale: page.lang }),
+    page.isPost ? blogPostJsonLd(page) : articleJsonLd({ ...page, image: articleImage(page)?.url, locale: page.lang, writer: pageWriter(page) }),
     // FAQPage only because the same Q&A is rendered on the page.
     ...(page.faq?.length ? [faqJsonLd(page.faq.map((item) => ({ question: item.question, answer: stripInlineLinks(item.answer) })))] : []),
   ];

@@ -114,7 +114,7 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
   cinematics: {
     slug: "cinematics",
     seoTitle: "Cinematics - mimAR",
-    seoDescription: "Enhance listings with cinematic interior-exterior videos. Visualize your architectural projects with realistic 3D exterior and interior cinematics, plus VFX and CGI.",
+    seoDescription: "Enhance listings with cinematic videos: realistic 3D exterior and interior cinematics, plus VFX and CGI, for your architectural projects.",
     title: "Cinematics",
     tagline: "Enhance listings with cinematic interior-exterior videos",
     hero: "/services/3d-visualization/cinematics/hero.webp",

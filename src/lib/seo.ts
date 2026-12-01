@@ -4,6 +4,7 @@ import { siteConfig, faqs as defaultFaqs } from "./site-config";
 import { servicePath } from "./service-details";
 import { stripInlineLinks } from "./content-blocks";
 import { localeHref, ogLocales, type Locale } from "@/i18n/config";
+import { AUTHORS, REVIEWER, authorPath, type AuthorSlug } from "./authors";
 
 type BuildMetadataArgs = {
   title: string;
@@ -77,6 +78,22 @@ export function buildMetadata({
   };
 }
 
+/**
+ * A blog author or reviewer (src/lib/authors.ts) as a schema.org Person. The @id is the same in both
+ * languages (the English page), so Google sees one person; `url` is the page in the given language.
+ */
+export function personJsonLd(slug: AuthorSlug, locale: Locale = "en") {
+  const author = AUTHORS[slug];
+  return {
+    "@type": "Person",
+    "@id": `${siteUrl(authorPath(slug))}#person`,
+    name: author.name[locale],
+    jobTitle: author.role[locale],
+    url: siteUrl(localeHref(locale, authorPath(slug))),
+    worksFor: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
 export function articleJsonLd(article: {
   path: string;
   title: string;
@@ -86,6 +103,8 @@ export function articleJsonLd(article: {
   keywords: string[];
   image?: string;
   locale?: Locale;
+  /** Credited writer; without it the Organization stays the author. */
+  writer?: AuthorSlug;
 }) {
   const locale = article.locale ?? "en";
   const articlePath = localeHref(locale, article.path);
@@ -100,7 +119,9 @@ export function articleJsonLd(article: {
     dateModified: article.modified ? `${article.modified.replace(" ", "T")}Z` : undefined,
     keywords: article.keywords.join(", ") || undefined,
     image: article.image,
-    author: { "@id": `${siteConfig.url}/#organization` },
+    author: article.writer ? personJsonLd(article.writer, locale) : { "@id": `${siteConfig.url}/#organization` },
+    // The General Manager reviews every article (owner, 1 Dec 2026).
+    editor: article.writer ? personJsonLd(REVIEWER, locale) : undefined,
     publisher: { "@id": `${siteConfig.url}/#organization` },
     mainEntityOfPage: { "@type": "WebPage", "@id": siteUrl(articlePath) },
     inLanguage: locale === "ar" ? "ar" : "en-US",

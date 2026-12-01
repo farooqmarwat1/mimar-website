@@ -23,12 +23,12 @@ const homeProjectVideos: Record<string, string> = {
 // above (not the general project cover image) so there's no visible jump
 // when playback starts.
 const homeProjectPosters: Record<string, string> = {
-  "aark-residences": "/projects/home-videos/aark-residences-poster.jpg",
-  "amerat-park": "/projects/home-videos/amerat-park-poster.jpg",
-  "nana-222": "/projects/home-videos/nana-222-poster.jpg",
-  "nomi-downtown": "/projects/home-videos/nomi-downtown-poster.jpg",
-  "faisal-town-ii": "/projects/home-videos/faisal-town-ii-poster.jpg",
-  abuja: "/projects/home-videos/abuja-poster.jpg",
+  "aark-residences": "/projects/home-videos/aark-residences-poster.webp",
+  "amerat-park": "/projects/home-videos/amerat-park-poster.webp",
+  "nana-222": "/projects/home-videos/nana-222-poster.webp",
+  "nomi-downtown": "/projects/home-videos/nomi-downtown-poster.webp",
+  "faisal-town-ii": "/projects/home-videos/faisal-town-ii-poster.webp",
+  abuja: "/projects/home-videos/abuja-poster.webp",
 };
 
 function ProjectTile({ project, lang, className }: { project: Project; lang: Locale; className?: string }) {

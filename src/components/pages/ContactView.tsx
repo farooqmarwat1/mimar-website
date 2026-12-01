@@ -40,7 +40,7 @@ export default function ContactView({ lang = "en" }: { lang?: Locale }) {
           loop
           playsInline
           preload="metadata"
-          poster="/projects/home-videos/abuja-poster.jpg"
+          poster="/projects/home-videos/abuja-poster.webp"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
         >
