@@ -158,6 +158,8 @@ const en = {
     // Byline under the title (1 Dec 2026): "By Rabia · Reviewed by Misha", each name links to its page.
     by: "By",
     reviewedBy: "Reviewed by",
+    // "Related service" block under every article (1 Dec 2026): one link to the service page it is about.
+    relatedService: "Related service",
     // One line above the closing banner on every article: a keyword link back to the home page.
     studioLine: "Mimar Studios is a [3D architecture firm](/) working with developers in the USA, the Gulf and Pakistan.",
     // Article page layout (30 Nov 2026 redesign).

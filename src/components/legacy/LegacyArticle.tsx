@@ -9,10 +9,11 @@ import type { SiteArticle } from "@/lib/posts";
 import { localeHref, localizeDigits, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { blogUi, localizeBlogCategory } from "@/lib/ar/blog-ui";
-import { blogCategories } from "@/lib/legacy-seo";
+import { articleCategories, blogCategories } from "@/lib/legacy-seo";
 import { RENDER_ALT } from "@/lib/render-alt";
 import { ARTICLE_COVERS } from "@/lib/article-images";
 import { REVIEWER, authorName, authorPath } from "@/lib/authors";
+import { articleService } from "@/lib/article-service";
 import { pageWriter } from "@/lib/blog-seo";
 
 // Inline `[label](/path)` links and `**bold**`. Text with neither is returned as the bare string, so
@@ -104,6 +105,8 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
   const minutes = Math.max(1, Math.round(words / 200));
   const updated = formatDate(page.modified || page.published, lang);
   const writer = pageWriter(page);
+  // One link to the service page this article is about (src/lib/article-service.ts).
+  const service = articleService({ path: page.path, categories: articleCategories(page) });
 
   const sectionList = (
     <ol className="grid gap-1 border-s border-line">
@@ -290,6 +293,18 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+          {service && (
+            <section aria-labelledby="article-service-heading" className="mt-16">
+              <h2 id="article-service-heading" className="eyebrow mb-4 text-muted">{copy.relatedService}</h2>
+              <Link href={localeHref(lang, service.path)} className="group block border-y border-line py-5 hover:text-accent">
+                <span className="flex items-center justify-between gap-4 text-lg">
+                  <span className="first-letter:uppercase">{service.label[lang]}</span>
+                  <span aria-hidden="true" className="text-accent">{ar ? "↖" : "↗"}</span>
+                </span>
+                <span className="mt-1 block text-sm text-muted group-hover:text-muted">{service.blurb[lang]}</span>
+              </Link>
             </section>
           )}
           <RegionLinks lang={lang} compact />

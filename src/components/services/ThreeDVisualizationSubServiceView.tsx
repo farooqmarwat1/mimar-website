@@ -19,6 +19,7 @@ import { getServiceUi } from "@/lib/ar/service-ui";
 import { serviceImageAlt } from "@/lib/service-alt";
 import { localizeProject } from "@/lib/localized-site";
 import { buildMetadata, jsonLdScript } from "@/lib/seo";
+import { subServiceVideos } from "@/lib/sub-service-videos";
 import { projects } from "@/lib/site-config";
 import { projectCoverAlt } from "@/lib/project-alt";
 import {
@@ -47,9 +48,11 @@ export default function ThreeDVisualizationSubServiceView({ service: baseService
     <article>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(
+        dangerouslySetInnerHTML={jsonLdScript([
           subServiceJsonLd({ lang, path, title: service.title, description: service.seoDescription, parentSlug: threeDVisualizationSlug }),
-        )}
+          // The showreels and playable clips (src/lib/sub-service-videos.ts), for Google's video results.
+          ...subServiceVideos(service, lang),
+        ])}
       />
 
       <SubServiceHero
