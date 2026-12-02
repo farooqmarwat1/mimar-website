@@ -9,6 +9,8 @@ import { blogUi, localizeBlogCategory } from "@/lib/ar/blog-ui";
 import { ARTICLE_COVERS } from "@/lib/article-images";
 import { articleWriter, authorName, authorPath } from "@/lib/authors";
 import { siteUrl } from "@/lib/site-url";
+import { youtubeVideoInfo } from "@/content/youtube-videos";
+import { videoObjectJsonLd } from "@/lib/video-schema";
 
 const isoDate = (date: string) => (date ? `${date.replace(" ", "T")}Z` : undefined);
 
@@ -91,6 +93,21 @@ export function blogPostJsonLd(page: SiteArticle) {
   };
 }
 
+/**
+ * A VideoObject for each YouTube video embedded in the article that we hold details for
+ * (src/content/youtube-videos.ts), so the article can show up in Google's video results.
+ */
+export function articleVideoJsonLd(page: SiteArticle) {
+  const seen = new Set<string>();
+  return page.blocks.flatMap((block) => {
+    if (block.type !== "embed" || seen.has(block.id)) return [];
+    seen.add(block.id);
+    const info = youtubeVideoInfo(block.id);
+    const node = info && videoObjectJsonLd(info);
+    return node ? [node] : [];
+  });
+}
+
 /** BreadcrumbList + Article/BlogPosting (+ FAQPage when the Q&A is shown on the page) for an article page. */
 export function articleStructuredData(page: SiteArticle) {
   const ui = blogUi(page.lang);
@@ -112,6 +129,7 @@ export function articleStructuredData(page: SiteArticle) {
           ],
     ),
     page.isPost ? blogPostJsonLd(page) : articleJsonLd({ ...page, image: articleImage(page)?.url, locale: page.lang, writer: pageWriter(page) }),
+    ...articleVideoJsonLd(page),
     // FAQPage only because the same Q&A is rendered on the page.
     ...(page.faq?.length ? [faqJsonLd(page.faq.map((item) => ({ question: item.question, answer: stripInlineLinks(item.answer) })))] : []),
   ];
