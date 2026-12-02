@@ -181,7 +181,7 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
             {detail.tours.map((tour, index) => (
               <Reveal key={tour.href} delay={(index % 3) * 0.05}>
                 {/* Plain <a>: tours are static Pano2VR pages, not Next.js routes. */}
-                <a href={withTrailingSlash(tour.href)} className="group relative block aspect-[4/3] overflow-hidden bg-ink/5">
+                <a href={withTrailingSlash(tour.page ? localeHref(lang, tour.href) : tour.href)} className="group relative block aspect-[4/3] overflow-hidden bg-ink/5">
                   <Image src={tour.image} alt={ui.tourAlt(tour.project, tour.title)} fill unoptimized sizes="(max-width: 768px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-16 text-paper">
                     <p className="eyebrow text-paper/60">{tour.project}</p>

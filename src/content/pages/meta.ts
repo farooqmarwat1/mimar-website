@@ -73,6 +73,8 @@ export const metaContent: Record<Locale, MetaCopy> = {
       {
         title: "Game Development",
         description: "Level up your vision with our Game Development as a Service, where we turn ideas into captivating interactive experiences for players worldwide.",
+        href: "/tours/pandamart",
+        linkLabel: "See the Pandamart game",
       },
       {
         title: "App Development",
@@ -149,6 +151,8 @@ export const metaContent: Record<Locale, MetaCopy> = {
       {
         title: "تطوير الألعاب",
         description: "ارتقِ برؤيتك مع خدمة تطوير الألعاب لدينا، حيث نحوّل الأفكار إلى تجارب تفاعلية آسرة للاعبين حول العالم.",
+        href: "/tours/pandamart",
+        linkLabel: "شاهد لعبة باندا مارت",
       },
       {
         title: "تطوير التطبيقات",

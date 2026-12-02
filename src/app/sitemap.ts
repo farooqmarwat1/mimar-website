@@ -51,6 +51,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl("/privacy-policy"), changeFrequency: "yearly", priority: 0.3 },
     { url: siteUrl("/terms-of-use"), changeFrequency: "yearly", priority: 0.3 },
     { url: siteUrl("/meta/app/edtech"), changeFrequency: "yearly", priority: 0.4 },
+    // Next.js page with an Arabic twin (not a static Pano2VR tour): the old Pandamart / Foodpanda tour URL.
+    { url: siteUrl("/tours/pandamart"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/visualization-proposal"), changeFrequency: "yearly", priority: 0.4 },
     { url: siteUrl("/my-bookings"), changeFrequency: "yearly", priority: 0.3 },
     // HMR 360 tours served from public/tours/hmr (see rewrites in next.config.mjs).
@@ -161,7 +163,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...jobRoutes.map((route) => route.url),
     ...articles.filter((article) => article.titleAr === undefined).map((article) => siteUrl(article.path)),
     ...legacyTourPaths.map((path) => siteUrl(path)),
-    ...staticRoutes.filter((route) => route.url.includes("/tours/")).map((route) => route.url),
+    ...staticRoutes.filter((route) => route.url.includes("/tours/") && !route.url.includes("/tours/pandamart")).map((route) => route.url),
   ]);
   const arabicUrl = (url: string) => siteUrl(localeHref("ar", url.slice(siteConfig.url.length) || "/"));
 
