@@ -83,7 +83,7 @@ const legacyTours = [
   ["/gardenialivings-twobed", "gardenialivings/twobed"],
 ];
 // Tour folders the /tours/* catch-all redirect must leave alone so their files still load.
-const servedTourFolders = [`hmr/(?:${hmrTourUnits})`, ...legacyTours.map(([, folder]) => folder)].join("|");
+const servedTourFolders = [`hmr/(?:${hmrTourUnits})`, "pandamart", ...legacyTours.map(([, folder]) => folder)].join("|");
 
 // The MIMAR CRM Portal is a separate app on its own Vercel project. It used to
 // be wired up by a Cloudflare Worker on the route *mim.archi/portal*, which only
@@ -238,6 +238,9 @@ const nextConfig = {
       { source: "/galvanic-cell", destination: "/services/interactive-services/vr-360-tours", permanent: true },
       // Restored 360 tours are served from public/tours/* (see rewrites below);
       // their files must not be caught by this redirect. Every other tour still redirects.
+      // /tours/pandamart is a real page again (src/app/(site)/tours/pandamart, the old Unity WebGL
+      // player URL with the Search Console impressions); /tours/foodpanda joins it in one hop.
+      { source: "/tours/foodpanda", destination: "/tours/pandamart", permanent: true },
       { source: "/tours", destination: "/services/interactive-services/web-tours", permanent: true },
       { source: `/tours/:path((?!(?:${servedTourFolders})(?:/.*)?$).*)`, destination: "/services/interactive-services/web-tours", permanent: true },
       { source: "/book-appointment", destination: "/contact", permanent: true },

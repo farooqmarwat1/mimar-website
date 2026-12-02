@@ -25,7 +25,7 @@ export type ServiceDetail = {
   >;
   demoUrl?: string;
   /** Live 360 tours (static pages under public/tours) linked from the service page. */
-  tours?: { project: string; title: string; href: string; image: string }[];
+  tours?: { project: string; title: string; href: string; image: string; /** A Next.js page with an /ar twin, not a static Pano2VR file: the link is localized. */ page?: boolean }[];
   showFacts?: boolean;
   showProcessImage?: boolean;
   showProjects?: boolean;
@@ -179,6 +179,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     showProcessImage: false,
     process: [["Layout & 3D model", "The client provides the layout and references; we create the 3D model as the first step."], ["Render", "Panoramas are produced from the approved model."], ["Assemble", "Navigation, hotspots and interface styling are built into the experience."], ["Publish", "The tour is hosted and embedded with analytics."]],
     included: ["Linked 360 tours", "Hotspots & info cards", "Interactive material changes", "Sound changes"],
+    tours: [{ project: "Foodpanda", title: "Pandamart Game & Virtual Tour", href: "/tours/pandamart", image: "/projects/foodpanda-pandamart/pandamart-game-tour-poster.jpg", page: true }],
     projects: ["the-garden-residences", "abuja"],
     showProjects: false,
     faqs: [["Can it be embedded in our CMS?", "Yes. It embeds like a video and works with common CMS platforms."], ["Does it work on older phones?", "It progressively adapts image quality to the device and connection."], ["Can we update it later?", "Yes. The experience can be updated after launch."],],
