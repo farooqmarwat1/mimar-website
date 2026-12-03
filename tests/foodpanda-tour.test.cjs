@@ -30,14 +30,15 @@ test('the Foodpanda page has English and Arabic copy of equal shape and keeps ti
   assert.ok(/pandamart/i.test(en.h1) && /foodpanda/i.test(en.h1));
 });
 
-test('the three web videos and their posters exist and stay under 5 MB', () => {
+// The MP4s themselves live on the media host (SEO_MIGRATION.md point 51); each was under 3.6 MB when moved.
+test('the three web video posters exist and stay under 5 MB, and the videos play from the media host', () => {
   for (const video of Object.values(foodpandaVideos)) {
-    for (const file of [`${video.file}.mp4`, `${video.file}-poster.jpg`]) {
-      const full = path.join(root, 'public/projects/foodpanda-pandamart', file);
-      assert.ok(fs.existsSync(full), `${file} is missing`);
-      assert.ok(fs.statSync(full).size < 5 * 1024 * 1024, `${file} is over 5 MB`);
-    }
+    const full = path.join(root, 'public/projects/foodpanda-pandamart', `${video.file}-poster.jpg`);
+    assert.ok(fs.existsSync(full), `${video.file}-poster.jpg is missing`);
+    assert.ok(fs.statSync(full).size < 5 * 1024 * 1024, `${video.file}-poster.jpg is over 5 MB`);
   }
+  const view = fs.readFileSync(path.join(root, 'src/components/pages/FoodpandaTourView.tsx'), 'utf8');
+  assert.ok(view.includes('contentUrl: mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`)'));
 });
 
 test('the sitemap lists /tours/pandamart with an Arabic twin and does not treat it as a static English-only tour', () => {

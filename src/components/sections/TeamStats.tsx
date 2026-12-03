@@ -5,6 +5,7 @@ import ViewportVideo from "@/components/ui/ViewportVideo";
 import { localizedStats } from "@/lib/localized-site";
 import { localeHref, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { mediaUrl } from "@/lib/media";
 
 export default function TeamStats({ lang = "en", dict = getDictionary(lang) }: { lang?: Locale; dict?: Dictionary }) {
   const c = dict.teamStats;
@@ -35,7 +36,7 @@ export default function TeamStats({ lang = "en", dict = getDictionary(lang) }: {
             tall full-bleed treatment, where the crop is minimal. */}
         <div className="motion-media relative mt-10 aspect-[16/9] w-full md:mt-14 md:aspect-auto md:h-[62vh]">
           <ViewportVideo
-            src="/home/team-that-produces.mp4"
+            src={mediaUrl("/home/team-that-produces.mp4")}
             poster="/home/team-that-produces-poster.jpg"
             label={
               lang === "ar"

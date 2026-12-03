@@ -15,6 +15,7 @@ import { aboutContent } from "@/content/pages/about-us";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isRtl, localeHref, localizeDigitsDeep, type Locale } from "@/i18n/config";
 import Num from "@/i18n/Num";
+import { mediaUrl } from "@/lib/media";
 
 /** Shared body of /about-us and /ar/about-us. */
 export default function AboutView({ lang = "en" }: { lang?: Locale }) {
@@ -56,7 +57,7 @@ export default function AboutView({ lang = "en" }: { lang?: Locale }) {
 
     <section className="relative h-[100svh] min-h-[32rem] overflow-hidden bg-ink text-paper md:h-screen md:min-h-[38rem]">
       <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" aria-label={c.heroAriaLabel}>
-        <source src="/about/about-us-animation.mp4" type="video/mp4" />
+        <source src={mediaUrl("/about/about-us-animation.mp4")} type="video/mp4" />
       </video>
       <div className={`absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent${arClass(lang, "rtl:bg-gradient-to-l")}`} />
       <div className="container-page relative flex h-full items-end pb-14 pt-32 md:pb-16">

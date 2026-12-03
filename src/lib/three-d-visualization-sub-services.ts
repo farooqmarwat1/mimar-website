@@ -3,6 +3,7 @@
 // SEO_MIGRATION.md §0.2); only the layout follows the new design.
 
 import type { MediaSlide } from "@/components/ui/MediaSlider";
+import { mediaUrl } from "@/lib/media";
 
 export const threeDVisualizationSlug = "3d-visualization";
 
@@ -127,8 +128,8 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
         // Only 2 of the old site's 3 exterior slide videos still exist - the
         // third was hosted on a bucket that's been deleted (S3 NoSuchBucket).
         slides: [
-          { image: "/services/3d-visualization/cinematics/exterior/1.webp", video: "/services/3d-visualization/cinematics/videos/exterior-1.webm" },
-          { image: "/services/3d-visualization/cinematics/exterior/2.webp", video: "/services/3d-visualization/cinematics/videos/exterior-2.webm" },
+          { image: "/services/3d-visualization/cinematics/exterior/1.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/exterior-1.webm") },
+          { image: "/services/3d-visualization/cinematics/exterior/2.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/exterior-2.webm") },
           { image: "/services/3d-visualization/cinematics/exterior/3.webp" },
         ],
         projects: [],
@@ -144,7 +145,7 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
         slides: [
           { image: "/services/3d-visualization/cinematics/interior/1.webp" },
           { image: "/services/3d-visualization/cinematics/interior/2.webp" },
-          { image: "/services/3d-visualization/cinematics/interior/3.webp", video: "/services/3d-visualization/cinematics/videos/interior-3.mp4" },
+          { image: "/services/3d-visualization/cinematics/interior/3.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/interior-3.mp4") },
           { image: "/services/3d-visualization/cinematics/interior/4.webp" },
           { image: "/services/3d-visualization/cinematics/interior/5.webp" },
         ],
@@ -161,12 +162,12 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
         // each); each was compressed to a web-friendly 720p MP4 (~1MB) and
         // its poster extracted as a frame 2s in.
         slides: [
-          { image: "/services/3d-visualization/cinematics/vfx/thumb-1.webp", video: "/services/3d-visualization/cinematics/videos/vfx-1.mp4" },
-          { image: "/services/3d-visualization/cinematics/vfx/thumb-2.webp", video: "/services/3d-visualization/cinematics/videos/vfx-2.mp4" },
-          { image: "/services/3d-visualization/cinematics/vfx/thumb-3.webp", video: "/services/3d-visualization/cinematics/videos/vfx-3.mp4" },
-          { image: "/services/3d-visualization/cinematics/vfx/thumb-4.webp", video: "/services/3d-visualization/cinematics/videos/vfx-4.mp4" },
-          { image: "/services/3d-visualization/cinematics/vfx/thumb-5.webp", video: "/services/3d-visualization/cinematics/videos/vfx-5.mp4" },
-          { image: "/services/3d-visualization/cinematics/vfx/thumb-6.webp", video: "/services/3d-visualization/cinematics/videos/vfx-6.mp4" },
+          { image: "/services/3d-visualization/cinematics/vfx/thumb-1.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/vfx-1.mp4") },
+          { image: "/services/3d-visualization/cinematics/vfx/thumb-2.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/vfx-2.mp4") },
+          { image: "/services/3d-visualization/cinematics/vfx/thumb-3.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/vfx-3.mp4") },
+          { image: "/services/3d-visualization/cinematics/vfx/thumb-4.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/vfx-4.mp4") },
+          { image: "/services/3d-visualization/cinematics/vfx/thumb-5.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/vfx-5.mp4") },
+          { image: "/services/3d-visualization/cinematics/vfx/thumb-6.webp", video: mediaUrl("/services/3d-visualization/cinematics/videos/vfx-6.mp4") },
         ],
         projects: [],
       },

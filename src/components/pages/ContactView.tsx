@@ -8,6 +8,7 @@ import { localizedBreadcrumb, arClass } from "@/lib/page-helpers";
 import { contactContent } from "@/content/pages/contact";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isRtl, localizeDigits, type Locale } from "@/i18n/config";
+import { mediaUrl } from "@/lib/media";
 
 /** Shared body of /contact and /ar/contact. */
 export default function ContactView({ lang = "en" }: { lang?: Locale }) {
@@ -44,7 +45,7 @@ export default function ContactView({ lang = "en" }: { lang?: Locale }) {
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src="/projects/home-videos/abuja.mp4" type="video/mp4" />
+          <source src={mediaUrl("/projects/home-videos/abuja.mp4")} type="video/mp4" />
         </video>
         <div className={`absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative flex h-full items-end pb-14 pt-32 md:pb-16">

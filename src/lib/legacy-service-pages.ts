@@ -1,4 +1,5 @@
-// Standalone service pages restored at their old WordPress URLs. Titles,
+
+import { mediaUrl } from "@/lib/media";// Standalone service pages restored at their old WordPress URLs. Titles,
 // meta descriptions and body copy come from the old pages (SEO_MIGRATION.md
 // §0.2); only the layout follows the new design. The old site had no meta
 // keywords tag, so keywords are taken from each page's own title and copy.
@@ -48,7 +49,7 @@ export const legacyServicePages = {
     keywords: ["TV commercials", "real estate advertisements", "real estate showreels", "DVC", "video commercials"],
     title: "TV Commercials and Advertisements",
     tagline: "Let’s build your brand identity",
-    hero: { type: "video", src: "/services/animations.mp4", poster: "/services/animations-poster.jpg" },
+    hero: { type: "video", src: mediaUrl("/services/animations.mp4"), poster: "/services/animations-poster.jpg" },
     intro: [
       "We create TV commercials to promote our clients’ projects. Video editing experts at MIMAR seamlessly combine live footage and images with 3D rendered scenes.",
       "These video commercials use emotions, storytelling, and visuals to leave deep impressions on viewers.",
@@ -71,7 +72,7 @@ export const legacyServicePages = {
     keywords: ["terrain mapping", "topographic mapping", "drone mapping", "3D terrain model", "site topography"],
     title: "Terrain Mapping",
     tagline: "Topographic mapping at its finest!",
-    hero: { type: "video", src: "/services/terrain-mapping/terrain-mapping-flyover.webm", poster: "/services/terrain-mapping/terrain-3d-model-quarry.webp" },
+    hero: { type: "video", src: mediaUrl("/services/terrain-mapping/terrain-mapping-flyover.webm"), poster: "/services/terrain-mapping/terrain-3d-model-quarry.webp" },
     intro: [
       "Mimar uses its innovative technology to deliver state-of-the-art topographic mapping services.",
       "Our drones map out your site’s topography in 3D on-site to ensure accurate colors and textures. The terrain map shows the shape and location of the site, in addition to other useful features.",
@@ -95,18 +96,18 @@ export const legacyServicePages = {
     keywords: ["3D on plan", "3D floor plans", "augmented reality floor plan", "3D property modeling", "interactive floor plan app"],
     title: "3D On Plan",
     tagline: "Property modeling with 3D technology",
-    hero: { type: "video", src: `${onPlan}/3d-on-plan-hero.webm`, poster: `${onPlan}/3d-on-plan-hero.webp` },
+    hero: { type: "video", src: mediaUrl(`${onPlan}/3d-on-plan-hero.webm`), poster: `${onPlan}/3d-on-plan-hero.webp` },
     intro: [
       "Both individuals and businesses can benefit from Mimar’s 3D floor plan services. With 3D floor plans, you can view a 3D view of your floor’s layout. These floor plans allow you to see the potential of a residential or commercial property.",
       "3D floor plans allow you to rotate them so that you can see your floor plan from different perspectives. To do this, install an app on your tablet or smartphone. Moreover, we can modify the labels or keynotes according to your needs.",
     ],
-    introImage: { src: `${onPlan}/3d-floor-plan-tablet-app.webp`, alt: "Smartphone app showing a 3D model rising from a printed master plan", video: `${onPlan}/3d-floor-plan-tablet-app.mp4` },
+    introImage: { src: `${onPlan}/3d-floor-plan-tablet-app.webp`, alt: "Smartphone app showing a 3D model rising from a printed master plan", video: mediaUrl(`${onPlan}/3d-floor-plan-tablet-app.mp4`) },
     sections: [
       {
         heading: "3D Floor Plans in Action",
         images: [
-          { src: `${onPlan}/3d-on-plan-hero.webp`, alt: "Phone showing an augmented reality 3D tower over a printed floor plan", video: `${onPlan}/3d-on-plan-hero.webm` },
-          { src: `${onPlan}/3d-floor-plan-rotating-layout.webp`, alt: "3D apartment layout viewed on a phone over its printed floor plan", video: `${onPlan}/3d-floor-plan-rotating-layout.mp4` },
+          { src: `${onPlan}/3d-on-plan-hero.webp`, alt: "Phone showing an augmented reality 3D tower over a printed floor plan", video: mediaUrl(`${onPlan}/3d-on-plan-hero.webm`) },
+          { src: `${onPlan}/3d-floor-plan-rotating-layout.webp`, alt: "3D apartment layout viewed on a phone over its printed floor plan", video: mediaUrl(`${onPlan}/3d-floor-plan-rotating-layout.mp4`) },
         ],
       },
     ],
@@ -120,19 +121,19 @@ export const legacyServicePages = {
     keywords: ["3D on construction site", "augmented reality construction", "3D building on site", "AR building preview", "3D on-site visualization"],
     title: "3D On Construction Site",
     tagline: "Let’s design your future Building",
-    hero: { type: "video", src: `${onSite}/3d-on-construction-site-hero.webm`, poster: `${onSite}/3d-on-construction-site-hero.webp` },
+    hero: { type: "video", src: mediaUrl(`${onSite}/3d-on-construction-site-hero.webm`), poster: `${onSite}/3d-on-construction-site-hero.webp` },
     intro: [
       "With our 3D on-site service, you can view 3D buildings over a construction site on your smartphone or tablet. View the future appearance of your building using our 3D on construction model.",
       "Using 3D technology, we ensure precision, safety, and on-time completion of your dream project.",
       "Our 3D on-construction site service allows teams to develop ideas, estimate unnecessary costs, and spot flaws in architectural models.",
     ],
-    introImage: { src: `${onSite}/3d-building-over-construction-site.webp`, alt: "3D building model shown over a construction site on a phone", video: `${onSite}/3d-building-over-construction-site.mp4` },
+    introImage: { src: `${onSite}/3d-building-over-construction-site.webp`, alt: "3D building model shown over a construction site on a phone", video: mediaUrl(`${onSite}/3d-building-over-construction-site.mp4`) },
     sections: [
       {
         heading: "3D On Site in Action",
         images: [
-          { src: `${onSite}/3d-model-on-site-tablet-view.webp`, alt: "Phone showing a 3D building model placed on an empty site", video: `${onSite}/3d-model-on-site-tablet-view.mp4` },
-          { src: `${onSite}/3d-on-site-building-preview.webp`, alt: "Augmented reality preview of a finished shopfront on site", video: `${onSite}/3d-on-site-building-preview.mp4` },
+          { src: `${onSite}/3d-model-on-site-tablet-view.webp`, alt: "Phone showing a 3D building model placed on an empty site", video: mediaUrl(`${onSite}/3d-model-on-site-tablet-view.mp4`) },
+          { src: `${onSite}/3d-on-site-building-preview.webp`, alt: "Augmented reality preview of a finished shopfront on site", video: mediaUrl(`${onSite}/3d-on-site-building-preview.mp4`) },
         ],
       },
     ],
