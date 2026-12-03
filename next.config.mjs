@@ -29,6 +29,10 @@ const isNonProductionDeployment = process.env.VERCEL === "1" && process.env.VERC
 const hasGoogleTags = Boolean(process.env.NEXT_PUBLIC_GTM_ID || process.env.NEXT_PUBLIC_GA_ID);
 const googleTags = (...origins) => (hasGoogleTags ? ` ${origins.join(" ")}` : "");
 
+// Static Hostinger subdomain holding every video and the 360 tours' image tiles, at the same path they
+// had under public/ (SEO_MIGRATION.md point 51). Keep in sync with MEDIA_ORIGIN in src/lib/media.ts.
+const MEDIA_ORIGIN = "https://media.mim.archi";
+
 // Sanity's CDN + Studio API need explicit allowances; keep this list tight
 // and update it if new third-party origins (analytics, fonts, etc.) are added.
 const csp = [
@@ -40,9 +44,12 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   // lh3.googleusercontent.com is where drive.google.com/thumbnail redirects
   // to - needed for DriveVideo's poster image (src/components/ui/DriveVideo.tsx).
-  `img-src 'self' data: blob: https://cdn.sanity.io https://drive.google.com https://lh3.googleusercontent.com${googleTags("https://www.googletagmanager.com", "https://*.google-analytics.com")}`,
+  // MEDIA_ORIGIN: the Pano2VR tours load their tiles from it as images (and WebXR may fetch them).
+  `img-src 'self' data: blob: ${MEDIA_ORIGIN} https://cdn.sanity.io https://drive.google.com https://lh3.googleusercontent.com${googleTags("https://www.googletagmanager.com", "https://*.google-analytics.com")}`,
+  // Every <video> plays from MEDIA_ORIGIN (src/lib/media.ts). Without media-src, default-src 'self' blocks it.
+  `media-src 'self' blob: ${MEDIA_ORIGIN}`,
   "font-src 'self' data:",
-  `connect-src 'self' https://*.api.sanity.io https://*.sanity.io https://www.google.com/recaptcha/${googleTags("https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.g.doubleclick.net")}`,
+  `connect-src 'self' ${MEDIA_ORIGIN} https://*.api.sanity.io https://*.sanity.io https://www.google.com/recaptcha/${googleTags("https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.g.doubleclick.net")}`,
   `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://online.fliphtml5.com https://koalendar.com https://www.canva.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/${googleTags("https://www.googletagmanager.com")}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -276,6 +283,15 @@ const nextConfig = {
         destination: "/projects/catalog/:slug/:name.webp",
         permanent: true,
       },
+      // Videos and the 360 tours' image tiles moved out of git to MEDIA_ORIGIN at the same path
+      // (SEO_MIGRATION.md point 51). The site links the media host directly (src/lib/media.ts); these
+      // catch the old URLs: migrated WordPress articles (legacy-seo.json, Firestore), search engines,
+      // and the Pano2VR players, which still request tiles/... next to their own index.html (the tour
+      // files are kept byte-for-byte, and the player sets crossOrigin, so the media host sends CORS).
+      // Files, so no trailing slash. Temporary (307): a browser must not cache the hop forever in case
+      // the media host changes.
+      { source: "/:path(.+\\.(?:mp4|webm))", destination: `${MEDIA_ORIGIN}/:path`, permanent: false },
+      { source: "/tours/:tilePath(.+/tiles/.+)", destination: `${MEDIA_ORIGIN}/tours/:tilePath`, permanent: false },
       // Each legacy rule twice, with and without the trailing slash, both straight to the final
       // URL (with its slash): one hop either way.
       ...legacyRedirects.flatMap((rule) => {

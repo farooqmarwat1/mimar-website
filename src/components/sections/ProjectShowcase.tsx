@@ -7,16 +7,17 @@ import ViewportVideo from "@/components/ui/ViewportVideo";
 import type { Project } from "@/lib/site-config";
 import { localeHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { mediaUrl } from "@/lib/media";
 
 // Homepage-only motion covers. Project detail pages continue to use each
 // project's original still cover and gallery imagery.
 const homeProjectVideos: Record<string, string> = {
-  "aark-residences": "/projects/home-videos/aark-residences.mp4",
-  "amerat-park": "/projects/home-videos/amerat-park.mp4",
-  "nana-222": "/projects/home-videos/nana-222.mp4",
-  "nomi-downtown": "/projects/home-videos/nomi-downtown.mp4",
-  "faisal-town-ii": "/projects/home-videos/faisal-town-ii.mp4",
-  abuja: "/projects/home-videos/abuja.mp4",
+  "aark-residences": mediaUrl("/projects/home-videos/aark-residences.mp4"),
+  "amerat-park": mediaUrl("/projects/home-videos/amerat-park.mp4"),
+  "nana-222": mediaUrl("/projects/home-videos/nana-222.mp4"),
+  "nomi-downtown": mediaUrl("/projects/home-videos/nomi-downtown.mp4"),
+  "faisal-town-ii": mediaUrl("/projects/home-videos/faisal-town-ii.mp4"),
+  abuja: mediaUrl("/projects/home-videos/abuja.mp4"),
 };
 
 // Poster stills extracted directly from frame 0 of each corresponding video

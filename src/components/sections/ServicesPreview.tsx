@@ -10,6 +10,7 @@ import Num from "@/i18n/Num";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { siteConfigAr } from "@/lib/ar/site-config.ar";
 import { serviceImageAlt } from "@/lib/service-alt";
+import { mediaUrl } from "@/lib/media";
 
 // Arabic copy for each tile, keyed by the last segment of the tile's href
 // (which is the service slug); English keeps the copy written in `items`.
@@ -19,7 +20,7 @@ const arServices = siteConfigAr.services as Record<string, { title: string; desc
 export const items = [
   { label: "Architectural Design", href: "/services/architectural-design", media: "/services/architectural-design/hero.jpg", type: "image" as const, desc: "Architectural design services for interior and exterior spaces, from concept and master planning through construction documentation." },
   { label: "3D Visualization", href: "/services/3d-visualization", media: "/services/3D_rendering.webp", type: "image" as const, desc: "Photorealistic 3D exterior and interior visualization for towers, villas and custom homes, ready for real estate launches." },
-  { label: "Cinematics", href: "/services/3d-visualization/cinematics", media: "/services/animations.mp4", type: "video" as const, desc: "Cinematic architectural walkthroughs, fly-throughs and 3D animations that show a project as if it were already built." },
+  { label: "Cinematics", href: "/services/3d-visualization/cinematics", media: mediaUrl("/services/animations.mp4"), type: "video" as const, desc: "Cinematic architectural walkthroughs, fly-throughs and 3D animations that show a project as if it were already built." },
   { label: "VR 360 Tours", href: "/services/interactive-services/vr-360-tours", media: "/services/approved/vr-experiences.webp", type: "image" as const, desc: "Immersive VR tours that let buyers walk through a unit and its amenities before it is built." },
   { label: "Web Tours", href: "/services/interactive-services/web-tours", media: "/services/approved/web-360-updated.webp", type: "image" as const, desc: "Browser-based 360° virtual tours, accessible on any device with no installation." },
   { label: "Dual Screen Navigator", href: "/services/interactive-services/dual-screen-navigator", media: "/services/approved/dual-screen.webp", type: "image" as const, desc: "Synchronized interactive displays for sales offices, showrooms, events, and on-the-go presentations." },

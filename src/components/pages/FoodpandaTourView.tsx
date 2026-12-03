@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/site-config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isRtl, localeHref, type Locale } from "@/i18n/config";
 import Num from "@/i18n/Num";
+import { mediaUrl } from "@/lib/media";
 
 export const FOODPANDA_TOUR_PATH = "/tours/pandamart";
 const VIDEO_DIR = "/projects/foodpanda-pandamart";
@@ -32,7 +33,7 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
       name: experience.videoName,
       description: experience.videoDescription,
       thumbnailUrl: abs(`${VIDEO_DIR}/${video.file}-poster.jpg`),
-      contentUrl: abs(`${VIDEO_DIR}/${video.file}.mp4`),
+      contentUrl: mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`),
       embedUrl: `${pageUrl}#${experience.id}`,
       uploadDate: foodpandaUploadDate,
       duration: video.duration,
@@ -81,7 +82,7 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
           className="absolute inset-0 z-0 h-full w-full object-cover"
           aria-label={c.heroVideoLabel}
         >
-          <source src={`${VIDEO_DIR}/${foodpandaVideos.game.file}.mp4`} type="video/mp4" />
+          <source src={mediaUrl(`${VIDEO_DIR}/${foodpandaVideos.game.file}.mp4`)} type="video/mp4" />
         </video>
         <div className={`absolute inset-0 z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/10${arClass(lang, "rtl:bg-gradient-to-l")}`} />
         <div className="container-page relative z-20 w-full pb-16 pt-36 md:pb-24 md:pt-44">
@@ -142,7 +143,7 @@ export function FoodpandaTourView({ lang = "en" }: { lang?: Locale }) {
                     aria-label={experience.videoAlt}
                     className={`w-full bg-ink object-cover ${square ? "mx-auto aspect-square max-w-xl" : "aspect-video"}`}
                   >
-                    <source src={`${VIDEO_DIR}/${video.file}.mp4`} type="video/mp4" />
+                    <source src={mediaUrl(`${VIDEO_DIR}/${video.file}.mp4`)} type="video/mp4" />
                   </video>
                   <figcaption className="eyebrow mt-4 text-muted">{c.watchLabel}: {experience.title}</figcaption>
                 </figure>
