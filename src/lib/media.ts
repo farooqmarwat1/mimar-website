@@ -11,3 +11,11 @@ export const MEDIA_ORIGIN = "https://media.mim.archi";
 
 /** Absolute URL on the media host for a path that used to live under public/ (must start with "/"). */
 export const mediaUrl = (path: string) => `${MEDIA_ORIGIN}${path}`;
+
+/**
+ * A video src as stored in content (migrated articles in legacy-seo.json and Firestore still say
+ * "/blog/.../video-1.mp4"): a site-relative video path goes straight to the media host, saving the
+ * redirect hop in next.config.mjs. Anything else (full URLs, Firebase Storage, posters) is unchanged.
+ */
+export const mediaSrc = (src: string) =>
+  src.startsWith("/") && !src.startsWith("//") && /\.(?:mp4|webm)(?:[?#].*)?$/i.test(src) ? mediaUrl(src) : src;

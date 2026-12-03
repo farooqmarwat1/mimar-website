@@ -16,6 +16,7 @@ import FloatingContact from "@/components/contact-fab/FloatingContact";
 import { buildMetadata, siteJsonLd, jsonLdScript } from "@/lib/seo";
 import { services, siteConfig } from "@/lib/site-config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { MEDIA_ORIGIN } from "@/lib/media";
 
 const dict = getDictionary("en");
 // The quote pop-up's services list: the English titles are both the value and the label here.
@@ -46,6 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <head>
+        {/* Videos play from the media host (src/lib/media.ts): open that connection early. */}
+        <link rel="preconnect" href={MEDIA_ORIGIN} />
         <link rel="alternate" type="application/rss+xml" title="Mimar Studios Blog" href="/feed.xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLd)} />
       </head>

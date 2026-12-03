@@ -52,3 +52,20 @@ test('code references videos through mediaUrl, not a bare public path', () => {
     .map(({ at }) => at);
   assert.deepEqual(offenders, []);
 });
+
+test('mediaSrc sends site-relative videos to the media host and leaves everything else alone', () => {
+  const { load } = require('./load.cjs');
+  const { mediaSrc, MEDIA_ORIGIN } = load('src/lib/media.ts');
+  assert.equal(mediaSrc('/blog/blog-3d-animation-services/video-2.mp4'), `${MEDIA_ORIGIN}/blog/blog-3d-animation-services/video-2.mp4`);
+  assert.equal(mediaSrc('/blog/x/clip.WEBM?v=2'), `${MEDIA_ORIGIN}/blog/x/clip.WEBM?v=2`);
+  for (const same of ['https://firebasestorage.googleapis.com/v0/b/x/o/a.mp4?alt=media', '//cdn.example.com/a.mp4', '/blog/x/poster.jpg', `${MEDIA_ORIGIN}/a.mp4`]) {
+    assert.equal(mediaSrc(same), same);
+  }
+});
+
+test('the root layouts preconnect to the media host and article videos use mediaSrc', () => {
+  for (const file of ['src/app/(site)/layout.tsx', 'src/app/ar/layout.tsx']) {
+    assert.ok(read(file).includes('<link rel="preconnect" href={MEDIA_ORIGIN} />'), file);
+  }
+  assert.ok(read('src/components/legacy/LegacyArticle.tsx').includes('<source src={mediaSrc(block.src)} />'));
+});
