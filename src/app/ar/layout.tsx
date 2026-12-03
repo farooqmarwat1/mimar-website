@@ -20,6 +20,7 @@ import { buildMetadata, siteJsonLdAr, jsonLdScript } from "@/lib/seo";
 import { services, siteConfig } from "@/lib/site-config";
 import { localizedSiteMeta, localizeServices } from "@/lib/localized-site";
 import { getDictionary } from "@/i18n/dictionaries";
+import { MEDIA_ORIGIN } from "@/lib/media";
 
 const dict = getDictionary("ar");
 const meta = localizedSiteMeta("ar");
@@ -47,6 +48,8 @@ export default function ArabicRootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="ar" dir="rtl" className="h-full antialiased">
       <head>
+        {/* Videos play from the media host (src/lib/media.ts): open that connection early. */}
+        <link rel="preconnect" href={MEDIA_ORIGIN} />
         <link rel="alternate" type="application/rss+xml" title="مدونة استوديوهات معمار" href="/ar/feed.xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLdAr)} />
       </head>
