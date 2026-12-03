@@ -4,7 +4,7 @@ import { localeHref, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 
 /** Page-specific heading and body for the same block (project pages use it with the project's own line). */
-export type ContactCtaContent = { heading1: string; heading2: string; body: string };
+export type ContactCtaContent = { heading1: string; heading2: string; body: string; eyebrow?: string };
 
 export default function ContactCta({
   lang = "en",

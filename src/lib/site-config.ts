@@ -96,7 +96,7 @@ export const stats = [
   { value: "50+", label: "Project cities" },
   { value: "10+", label: "Project countries" },
   { value: "40+", label: "Staff members" },
-  { value: "5+", label: "Years in practice" },
+  { value: "7+", label: "Years in practice" },
   { value: "2", label: "Global offices" },
 ] as const;
 
