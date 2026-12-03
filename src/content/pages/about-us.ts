@@ -26,28 +26,55 @@ type AboutCopy = {
   founderBio: string;
   founderCta: string;
   founderAlt: string;
-  studioHeading: string;
-  studioNotes: Row[];
+  founderEyebrow: string;
+  teamEyebrow: string;
+  teamHeading1: string;
+  teamHeading2: string;
+  teamBody: string;
+  /** A one-sentence version of teamBody for tight headings (keeps the 3D rendering specialists link). */
+  teamBodyShort: string;
+  teamRows: Row[];
   exploreStudio: string;
+  approachEyebrow: string;
+  approachHeading1: string;
+  approachHeading2: string;
+  approachBody: string;
+  /** Labels at the two ends of the grey-model-to-render slider under "How we design". */
+  approachSlider: [string, string];
+  recognitionHeading1: string;
+  recognitionHeading2: string;
   awardsHeading: string;
   awards: string[];
   participationsHeading: string;
   participations: string[];
-  timelineHeading: string;
+  timelineEyebrow: string;
+  timelineHeading1: string;
+  timelineHeading2: string;
   timeline: Row[];
+  testimonialsEyebrow: string;
   testimonialsHeading: string;
   testimonials: Row[];
   openQuote: string;
   closeQuote: string;
-  whatWeDoHeading: string;
+  whatWeDoEyebrow: string;
+  whatWeDoHeading1: string;
+  whatWeDoHeading2: string;
+  /** The title may carry `[words](/path)` links to the service pages. Body, team, market and FAQ text may too. */
   services: Row[];
+  allServices: string;
+  seeProjects: string;
   /** "Where we work": one line per market, linking its region page (key in src/lib/regions.ts). */
-  whereHeading: string;
+  whereEyebrow: string;
+  whereHeading1: string;
+  whereHeading2: string;
+  whereBody: string;
   where: { region: string; label: string; body: string }[];
   /** Visible FAQs, also written to FAQPage JSON-LD (sheet D9: "Frequently asked questions about our studio"). */
   faqEyebrow: string;
   faqHeading: string;
   faqs: { question: string; answer: string }[];
+  /** The closing block of this page (ContactCta). */
+  cta: { eyebrow: string; heading1: string; heading2: string; body: string };
 };
 
 export const aboutContent: Record<Locale, AboutCopy> = {
@@ -62,12 +89,13 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     breadcrumbName: "About",
     heroEyebrow: "Architecture and 3D visualization since 2019",
     heroTitle: "About Mimar Studios",
-    heroSubtitle: "An architecture and visualization studio turning unbuilt ideas into clear, compelling experiences.",
-    heroAriaLabel: "Animated aerial visualization introducing Mimar Studios",
-    aboutEyebrow: "/ About us",
-    aboutHeading1: "An Architecture And",
-    aboutHeading2: "Visualization Studio.",
-    aboutBody: "Based in Islamabad, working on residential, hospitality, corporate and public projects at an international level.",
+    heroSubtitle: "Mimar Studios is an architectural visualization studio that helps developers and architects see and sell a building before it is built.",
+    heroAriaLabel: "Mimar Studios architectural rendering and 3D visualization portfolio",
+    aboutEyebrow: "/ Our story",
+    aboutHeading1: "Our story.",
+    aboutHeading2: "From Islamabad, since 2019.",
+    aboutBody: "Mimar Studios started in summer 2019 at the National Incubation Center in Islamabad. Today the studio designs and visualizes [residential, hospitality, corporate and public projects](/projects) for clients in Pakistan, the UAE, Saudi Arabia, Oman, Nigeria and the United States.",
+    founderEyebrow: "/ Our founder",
     missionHeading: "Mission",
     missionBody: "Make unbuilt ideas clear and actionable, helping clients understand, refine, and confidently move their projects forward.",
     visionHeading: "Vision",
@@ -78,13 +106,25 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     founderBio: "Architect by training, technologist by necessity - he built the studio around one idea: a client should be able to walk a building, switch its finishes and watch its lights answer, long before the first pour.",
     founderCta: "Speak with the founder",
     founderAlt: "Naqi Ejaz, founder of Mimar Studios",
-    studioHeading: "/ The studio",
-    studioNotes: [
-      ["Profile", "Mimar Studios was founded in 2019 at the National Incubation Center, Islamabad. The studio is formed by a multidisciplinary group of architects, visualizers and designers who share the same project - active participation of all its components, teamwork and passion for the work as the essence of the studio."],
-      ["Values", "Architecture can be small in the big or big in the small, if each commission is understood as an opportunity to materialize a good project. The approach arises from a double commitment: a technical response to a specific context, and the desire to seek beauty through the built work."],
-      ["Team", "Excellence in design is based on the integration of a network of professionals who agree on the pleasure of their work - architects, 3D artists, animators, brand designers and marketers, including international recruits from Turkey and Egypt."],
+    teamEyebrow: "/ Our team",
+    teamHeading1: "Our team.",
+    teamHeading2: "Many skills, one studio.",
+    teamBody: "The multidisciplinary design team at Mimar Studios brings architects, [3D rendering specialists](/services/3d-visualization), animators, interactive developers, brand designers and marketers into one architectural visualization studio. The same people carry a project from first drawings to launch material, so design, renders, tours and marketing stay consistent.",
+    teamBodyShort: "Architects, [3D rendering specialists](/services/3d-visualization), animators, developers and brand designers working as one studio.",
+    teamRows: [
+      ["Architects", "Design buildings and interiors, from concept through construction documentation."],
+      ["3D artists and animators", "Turn drawings into photorealistic renders, aerial views and [cinematic walkthroughs](/services/3d-visualization/cinematics)."],
+      ["Interactive developers", "Build [VR 360 tours](/services/interactive-services/vr-360-tours), [web tours](/services/interactive-services/web-tours), [property explorers](/services/interactive-services/property-explorer) and screens for sales offices."],
+      ["Brand and marketing", "Give projects their identity, website and launch campaigns."],
     ],
     exploreStudio: "Explore the studio",
+    approachEyebrow: "/ Our approach",
+    approachHeading1: "How we design.",
+    approachHeading2: "Light and material first.",
+    approachBody: "A good image shows light as it will fall, materials as they will be built and rooms as people will move through them. The studio treats every view as a design decision, because developers and buyers make real decisions from it.",
+    approachSlider: ["Grey model", "Final render"],
+    recognitionHeading1: "Awards.",
+    recognitionHeading2: "Expos and conferences.",
     awardsHeading: "/ Awards",
     awards: [
       "National Winner in Pakistan - Uber Pitch, Karachi",
@@ -95,21 +135,40 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     ],
     participationsHeading: "/ Participations",
     participations: [
+      "IPS Dubai 2026 - Dubai, UAE",
+      "LEAP Expo 2026 - Riyadh, KSA",
+      "Big 5 Construct Saudi 2026 - Riyadh, KSA",
+      "GDC Festival of Gaming 2026 - San Francisco, USA",
+      "AI for HER, INDUS AI Week 2026 - Islamabad, Pakistan",
+      "LEAP Expo 2025 - Riyadh, KSA (shortlisted for the Rocket Fuel pitch)",
+      "Big 5 Construct Saudi 2025 - Riyadh, KSA",
+      "IDEAS 2024 - Karachi, Pakistan",
       "OIC Youth Scientific Congress 2022 - Kazan, Russia",
       "LEAP Expo 2022 - Riyadh, KSA",
       "Expo 2020 - Dubai, UAE",
       "Future of Construction Expo 2022 - Jeddah, KSA",
       "Proptech Convention 2022 - Karachi, Pakistan",
     ],
-    timelineHeading: "/ Timeline",
+    timelineEyebrow: "/ Timeline",
+    timelineHeading1: "Our journey.",
+    timelineHeading2: "How it started.",
     timeline: [
       ["Summer 2019", "Founded at the National Incubation Center (NIC), Islamabad"],
       ["Fall 2020", "First corporate office at National Science & Technology Park"],
       ["Spring 2021", "Team exceeded 10 people"],
+      ["2021", "Welcomed team members from Turkey, Egypt & Tunisia"],
       ["Spring 2022", "Team exceeded 20 people"],
-      ["Spring 2022", "Welcomed international recruits from Turkey & Egypt"],
+      ["2022", "Welcomed team members from Egypt & China"],
+      ["2022", "Began exploring artificial intelligence and its applications"],
+      ["2023", "Team exceeded 30 people"],
+      ["Late 2023", "Expanded the office to fit the growing team"],
+      ["2024", "Established the Defence Technology division"],
+      ["2024", "Started developing Auto-Archi, an AI-powered architecture product"],
+      ["2025", "Shortlisted for the Rocket Fuel pitch at LEAP Expo, Riyadh"],
+      ["2026", "Took part in IPS Dubai, GDC Festival of Gaming in San Francisco, and LEAP Expo and Big 5 Construct Saudi in Riyadh"],
     ],
-    testimonialsHeading: "/ Testimonials",
+    testimonialsEyebrow: "/ Testimonials",
+    testimonialsHeading: "What clients say.",
     testimonials: [
       ["Working with Mimar has been a smooth ride. My team has hardly faced any problems from their end as they keep a positive and professional attitude throughout the project.", "Ali Raza - Pakistan"],
       ["Their futuristic 3D technology really helped our team and boosted our sales to a great extent. The overall experience was wonderful.", "Umar Farooq - Pakistan"],
@@ -118,46 +177,47 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     ],
     openQuote: "“",
     closeQuote: "”",
-    whatWeDoHeading: "/ What we do",
+    whatWeDoEyebrow: "/ What we do",
+    whatWeDoHeading1: "What we do.",
+    whatWeDoHeading2: "Design, visualize, experience.",
     services: [
-      ["Architectural Design", "Full architectural design services spanning interior and exterior spaces, from concept through construction documentation."],
-      ["3D Visualization", "Photorealistic visualization for architecture, interiors, and real estate."],
-      ["Cinematics", "Cinematic walkthroughs, fly-throughs, and design animations that bring spaces to life."],
-      ["VR 360 Tours", "Immersive, interactive experiences that let you explore spaces before they’re built."],
-      ["Web Tours", "Browser-based 360° virtual tours, accessible on any device with no installation."],
-      ["Dual Screen Navigator", "Synchronized interactive displays for sales offices, showrooms, events, and on-the-go presentations."],
-      ["Interactive Prints", "AR-powered marketing collateral that brings brochures and print campaigns to life."],
-      ["Property Explorer", "Interactive tools for exploring units, layouts, amenities, views, and property availability."],
-      ["Virtual Smart Home", "Interactive experiences for showcasing smart-home and connected-living features."],
-      ["Branding", "Strategic brand identities and visual systems that make projects recognizable across every touchpoint."],
-      ["Marketing", "Integrated digital marketing and web development to amplify a project's reach."],
+      ["[Architectural design](/services/architectural-design)", "Interior and exterior design, from concept and master planning to construction documentation."],
+      ["[3D visualization](/services/3d-visualization)", "Photorealistic renders, aerial views and cinematic architectural walkthroughs."],
+      ["[Interactive experiences](/services/interactive-services)", "VR 360 tours, web tours, property explorers, dual screen navigators and virtual smart homes."],
+      ["[Branding](/services/branding)", "Project identities and brand systems for real estate."],
+      ["[Marketing](/services/marketing)", "Websites, digital marketing and launch campaigns."],
     ],
-    whereHeading: "/ Where we work",
+    allServices: "All services",
+    seeProjects: "See our projects",
+    whereEyebrow: "/ Our markets",
+    whereHeading1: "Where we work.",
+    whereHeading2: "From Islamabad and Jeddah.",
+    whereBody: "Mimar Studios is an international architecture firm and visualization studio with offices in Islamabad and Jeddah. Its work runs from master plan visualization in Pakistan to towers in Dubai and Riyadh.",
     where: [
       {
         region: "pakistan",
         label: "Pakistan",
-        body: "Mimar Studios was founded in Islamabad in 2019. Its Pakistan work includes the Faisal Hills and Faisal Town II master plans in Islamabad, HMR in Karachi and Lake City in Lahore.",
+        body: "Mimar Studios was founded in Islamabad in 2019. Its Pakistan work includes visualization of the [Faisal Hills](/projects/faisal-hills) and [Faisal Town II](/projects/faisal-town-ii) master plans in Islamabad, and of [HMR](/projects/hmr) in Karachi and [Lake City](/projects/lake-city) in Lahore.",
       },
       {
         region: "uae",
         label: "UAE",
-        body: "Six developments in Dubai, among them Karma Trinity, Aark Residences and Amer Al Ghurair.",
+        body: "Six developments in Dubai, among them [Karma Trinity](/projects/karma-trinity), [Aark Residences](/projects/aark-residences) and [Amer Al Ghurair](/projects/amer-al-ghurair).",
       },
       {
         region: "saudiArabia",
         label: "Saudi Arabia",
-        body: "Mimar Studios works with developers in Riyadh and Jeddah; NANA 222 in Riyadh is one of its towers.",
+        body: "Mimar Studios works with developers in Riyadh and Jeddah; [NANA 222](/projects/nana-222) in Riyadh is one of its towers.",
       },
       {
         region: "usa",
         label: "USA",
-        body: "Visualization for US developers, including Nomi Downtown in Miami and The Garden Residences interiors.",
+        body: "Visualization for US developers, including [Nomi Downtown](/projects/nomi-downtown) in Miami and [The Garden Residences](/projects/the-garden-residences) interiors.",
       },
       {
         region: "middleEast",
         label: "Middle East",
-        body: "Every project in the UAE, Saudi Arabia and Oman in one place, including Amerat Park in Muscat.",
+        body: "Every project in the UAE, Saudi Arabia and Oman in one place, including [Amerat Park](/projects/amerat-park) in Muscat.",
       },
     ],
     faqEyebrow: "/ FAQ",
@@ -165,8 +225,7 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     faqs: [
       {
         question: "What is Mimar Studios?",
-        answer:
-          "Mimar Studios is an architecture and 3D visualization studio. A multidisciplinary team of architects, visualizers and designers works on residential, hospitality, corporate and public projects, from architectural design to photorealistic renders, cinematics, virtual tours and branding.",
+        answer: "Mimar Studios is an architectural visualization studio and design practice founded in Islamabad in 2019. Its team works on [architectural design](/services/architectural-design), [3D visualization](/services/3d-visualization), [interactive experiences](/services/interactive-services), [branding](/services/branding) and [marketing](/services/marketing) for real estate projects.",
       },
       {
         question: "When and where was Mimar Studios founded?",
@@ -178,14 +237,19 @@ export const aboutContent: Record<Locale, AboutCopy> = {
       },
       {
         question: "Where does Mimar Studios work?",
-        answer:
-          "The studio is based in Islamabad and has delivered projects in Pakistan, the UAE, Saudi Arabia, Oman, Nigeria and the USA, for developers, architects and real estate teams.",
+        answer: "The studio works from offices in Islamabad and Jeddah and has delivered projects in Pakistan, the UAE, Saudi Arabia, Oman, Nigeria and the United States for developers, architects and real estate teams.",
       },
       {
-        question: "How do I start a project with Mimar Studios?",
-        answer: "Send your drawings, a short brief and your timeline through the contact page or book a meeting. The team replies with questions and an itemised quote.",
+        question: "Who works at Mimar Studios?",
+        answer: "A multidisciplinary design team of architects, 3D artists, animators, interactive developers, brand designers and marketers. Meet them on the [studio page](/about-us/studio).",
       },
     ],
+    cta: {
+      eyebrow: "/ Partner with us",
+      heading1: "Planning a development?",
+      heading2: "Talk to the studio.",
+      body: "Mimar Studios works with developers and architects on single launches and long-term partnerships. Send your drawings and a short brief, and an architect will reply within one working day.",
+    },
   },
   ar: {
     title: "من نحن | رؤيتنا وفريق التصور المعماري في استوديوهات معمار",
@@ -196,12 +260,13 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     breadcrumbName: "من نحن",
     heroEyebrow: "عمارة وتصور ثلاثي الأبعاد منذ 2019",
     heroTitle: "عن استوديوهات معمار",
-    heroSubtitle: "استوديو للعمارة والتصور البصري يحوّل الأفكار غير المُنجزة إلى تجارب واضحة وجذابة.",
-    heroAriaLabel: "عرض جوي متحرك يقدّم استوديوهات معمار",
-    aboutEyebrow: "/ من نحن",
-    aboutHeading1: "استوديو للعمارة",
-    aboutHeading2: "والتصور البصري.",
-    aboutBody: "مقرّنا في إسلام آباد، ونعمل على مشاريع سكنية وضيافية وتجارية وعامة على مستوى عالمي.",
+    heroSubtitle: "استوديوهات معمار، استوديو للتصور المعماري، تساعد المطورين والمعماريين على رؤية المبنى وتسويقه قبل بنائه.",
+    heroAriaLabel: "معرض أعمال استوديوهات معمار للتصور المعماري ثلاثي الأبعاد",
+    aboutEyebrow: "/ قصتنا",
+    aboutHeading1: "قصتنا.",
+    aboutHeading2: "من إسلام آباد منذ 2019.",
+    aboutBody: "بدأت استوديوهات معمار في صيف 2019 من المركز الوطني للحاضنات في إسلام آباد. واليوم تصمّم وتقدّم التصور البصري ل[مشاريع سكنية وضيافية وتجارية وعامة](/projects) لعملاء في باكستان والإمارات والسعودية وعُمان ونيجيريا والولايات المتحدة.",
+    founderEyebrow: "/ المؤسس",
     missionHeading: "الرسالة",
     missionBody: "نجعل الأفكار غير المُنجزة واضحة وقابلة للتنفيذ، لمساعدة العملاء على فهم مشاريعهم وتطويرها والمضي بها قدماً بثقة.",
     visionHeading: "الرؤية",
@@ -212,13 +277,25 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     founderBio: "معماري بالتدريب، وتقني بحكم الضرورة - بنى الاستوديو حول فكرة واحدة: أن يتمكن العميل من التجول داخل المبنى، وتبديل تشطيباته، ومشاهدة إضاءته تستجيب، قبل صب أول قالب خرساني بوقت طويل.",
     founderCta: "تحدث مع المؤسس",
     founderAlt: "نقي إجاز، مؤسس استوديوهات معمار",
-    studioHeading: "/ الاستوديو",
-    studioNotes: [
-      ["الملف التعريفي", "تأسست استوديوهات معمار عام 2019 في المركز الوطني للحاضنات، إسلام آباد. يتكوّن الاستوديو من مجموعة متعددة التخصصات من المعماريين وفناني التصور البصري والمصممين، تجمعهم رؤية واحدة - المشاركة الفعّالة لجميع عناصر الفريق، والعمل الجماعي، والشغف بالعمل كجوهر للاستوديو."],
-      ["القيم", "يمكن للعمارة أن تكون صغيرة داخل الكبير أو كبيرة داخل الصغير، إذا فُهم كل تكليف كفرصة لتجسيد مشروع جيد. ينبع هذا النهج من التزام مزدوج: استجابة تقنية لسياق محدد، ورغبة في السعي وراء الجمال من خلال العمل المُنجز."],
-      ["الفريق", "يقوم التميّز في التصميم على تكامل شبكة من المحترفين الذين يجمعهم شغف العمل - معماريون وفنانو ثلاثي الأبعاد ومحرّكو رسوم ومصممو هوية ومسوّقون، بينهم كوادر دولية من تركيا ومصر."],
+    teamEyebrow: "/ فريقنا",
+    teamHeading1: "فريقنا.",
+    teamHeading2: "مهارات متعددة، استوديو واحد.",
+    teamBody: "يجمع فريق التصميم متعدد التخصصات في استوديوهات معمار المعماريين و[خبراء الرندر ثلاثي الأبعاد](/services/3d-visualization) ومحرّكي الرسوم ومطوري التجارب التفاعلية ومصممي الهوية والمسوّقين داخل استوديو واحد للتصور المعماري. ويرافق الفريق نفسه المشروع من المخططات الأولى حتى مواد الإطلاق، فتبقى التصاميم والمشاهد والجولات والتسويق متسقة.",
+    teamBodyShort: "معماريون و[خبراء الرندر ثلاثي الأبعاد](/services/3d-visualization) ومحرّكو رسوم ومطورون ومصممو هوية يعملون كاستوديو واحد.",
+    teamRows: [
+      ["المعماريون", "يصمّمون المباني والمساحات الداخلية من الفكرة الأولى حتى مستندات التنفيذ."],
+      ["فنانو الرندر والرسوم المتحركة", "يحوّلون المخططات إلى رندرات واقعية ومشاهد جوية و[جولات سينمائية](/services/3d-visualization/cinematics)."],
+      ["مطورو التجارب التفاعلية", "يبنون [جولات الواقع الافتراضي](/services/interactive-services/vr-360-tours) و[الجولات عبر المتصفح](/services/interactive-services/web-tours) و[مستكشف العقارات](/services/interactive-services/property-explorer) وشاشات مكاتب المبيعات."],
+      ["الهوية والتسويق", "يمنحون المشروع هويته وموقعه الإلكتروني وحملات إطلاقه."],
     ],
     exploreStudio: "استكشف الاستوديو",
+    approachEyebrow: "/ منهجنا",
+    approachHeading1: "منهجنا في التصميم.",
+    approachHeading2: "الضوء والخامة أولاً.",
+    approachBody: "الصورة الجيدة تُظهر الضوء كما سيسقط، والخامات كما ستُنفَّذ، والمساحات كما سيتنقل الناس فيها. وتتعامل استوديوهات معمار مع كل مشهد بوصفه قراراً تصميمياً، لأن المطورين والمشترين يبنون عليه قرارات حقيقية.",
+    approachSlider: ["النموذج الرمادي", "الصورة النهائية"],
+    recognitionHeading1: "الجوائز.",
+    recognitionHeading2: "المعارض والمؤتمرات.",
     awardsHeading: "/ الجوائز",
     awards: [
       "الفائز الوطني في باكستان - مسابقة Uber Pitch، كراتشي",
@@ -229,21 +306,40 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     ],
     participationsHeading: "/ المشاركات",
     participations: [
+      "معرض IPS دبي 2026 - دبي، الإمارات العربية المتحدة",
+      "معرض LEAP 2026 - الرياض، المملكة العربية السعودية",
+      "معرض بيغ 5 كونستركت السعودية 2026 - الرياض، المملكة العربية السعودية",
+      "مهرجان GDC للألعاب 2026 - سان فرانسيسكو، الولايات المتحدة الأمريكية",
+      "AI for HER، أسبوع INDUS للذكاء الاصطناعي 2026 - إسلام آباد، باكستان",
+      "معرض LEAP 2025 - الرياض، المملكة العربية السعودية (ضمن القائمة المختصرة لمسابقة Rocket Fuel)",
+      "معرض بيغ 5 كونستركت السعودية 2025 - الرياض، المملكة العربية السعودية",
+      "معرض IDEAS 2024 - كراتشي، باكستان",
       "مؤتمر منظمة التعاون الإسلامي العلمي للشباب 2022 - قازان، روسيا",
       "معرض LEAP 2022 - الرياض، المملكة العربية السعودية",
       "إكسبو 2020 - دبي، الإمارات العربية المتحدة",
       "معرض مستقبل البناء 2022 - جدة، المملكة العربية السعودية",
       "مؤتمر Proptech 2022 - كراتشي، باكستان",
     ],
-    timelineHeading: "/ المسيرة الزمنية",
+    timelineEyebrow: "/ المسيرة الزمنية",
+    timelineHeading1: "مسيرتنا.",
+    timelineHeading2: "كيف بدأنا.",
     timeline: [
       ["صيف 2019", "التأسيس في المركز الوطني للحاضنات (NIC)، إسلام آباد"],
       ["خريف 2020", "افتتاح أول مكتب مؤسسي في المجمع الوطني للعلوم والتكنولوجيا"],
       ["ربيع 2021", "تجاوز عدد الفريق 10 أشخاص"],
+      ["2021", "انضمام أعضاء فريق من تركيا ومصر وتونس"],
       ["ربيع 2022", "تجاوز عدد الفريق 20 شخصاً"],
-      ["ربيع 2022", "انضمام كوادر دولية من تركيا ومصر"],
+      ["2022", "انضمام أعضاء فريق من مصر والصين"],
+      ["2022", "بدء استكشاف الذكاء الاصطناعي وتطبيقاته"],
+      ["2023", "تجاوز عدد الفريق 30 شخصاً"],
+      ["أواخر 2023", "توسيع المكتب لاستيعاب نمو الفريق"],
+      ["2024", "تأسيس قسم تقنيات الدفاع"],
+      ["2024", "بدء تطوير Auto-Archi، منتج معماري مدعوم بالذكاء الاصطناعي"],
+      ["2025", "إدراج الاستوديو ضمن القائمة المختصرة لمسابقة Rocket Fuel في معرض LEAP، الرياض"],
+      ["2026", "المشاركة في معرض IPS دبي ومهرجان GDC للألعاب في سان فرانسيسكو ومعرضي LEAP وبيغ 5 كونستركت السعودية في الرياض"],
     ],
-    testimonialsHeading: "/ آراء العملاء",
+    testimonialsEyebrow: "/ آراء العملاء",
+    testimonialsHeading: "ماذا يقول عملاؤنا.",
     testimonials: [
       ["كان التعامل مع معمار تجربة سلسة. لم يواجه فريقي أي مشاكل تُذكر من جانبهم، إذ حافظوا على موقف إيجابي ومهني طوال المشروع.", "Ali Raza - باكستان"],
       ["ساعدت تقنيتهم المستقبلية ثلاثية الأبعاد فريقنا بشكل كبير وعزّزت مبيعاتنا إلى حد كبير. كانت التجربة الإجمالية رائعة.", "Umar Farooq - باكستان"],
@@ -252,46 +348,47 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     ],
     openQuote: "«",
     closeQuote: "»",
-    whatWeDoHeading: "/ ماذا نقدّم",
+    whatWeDoEyebrow: "/ ماذا نقدّم",
+    whatWeDoHeading1: "ماذا نقدّم.",
+    whatWeDoHeading2: "تصميم وتصور وتجربة.",
     services: [
-      ["التصميم المعماري", "خدمات تصميم معماري متكاملة تشمل المساحات الداخلية والخارجية، من الفكرة الأولى وحتى مستندات التنفيذ الإنشائي."],
-      ["التصور ثلاثي الأبعاد", "تصور بصري واقعي للعمارة والتصميم الداخلي والعقارات."],
-      ["الأفلام السينمائية", "جولات سينمائية متحركة ومشاهد تحليق ورسوم متحركة تصميمية تُضفي الحياة على المساحات."],
-      ["جولات الواقع الافتراضي 360°", "تجارب تفاعلية غامرة تتيح لك استكشاف المساحات قبل بنائها فعلياً."],
-      ["الجولات الإلكترونية", "جولات افتراضية بزاوية 360° تعمل عبر المتصفح، ويمكن الوصول إليها من أي جهاز دون الحاجة لتثبيت أي برنامج."],
-      ["شاشة العرض المزدوجة التفاعلية", "شاشات عرض تفاعلية متزامنة لمكاتب المبيعات وصالات العرض والفعاليات والعروض التقديمية المتنقلة."],
-      ["المطبوعات التفاعلية", "مواد تسويقية مطبوعة مدعومة بتقنية الواقع المعزز تُضفي الحياة على الكتيبات والحملات المطبوعة."],
-      ["مستكشف العقارات", "أدوات تفاعلية لاستكشاف الوحدات والمخططات والمرافق والإطلالات ومدى توفر العقار."],
-      ["المنزل الذكي الافتراضي", "تجارب تفاعلية لعرض ميزات المنزل الذكي وأنماط الحياة المتصلة."],
-      ["الهوية التجارية", "هويات تجارية استراتيجية وأنظمة بصرية تجعل المشاريع مميزة ومعروفة عبر كل نقاط التواصل."],
-      ["التسويق", "تسويق رقمي متكامل وتطوير مواقع إلكترونية لتوسيع نطاق وصول المشروع."],
+      ["[التصميم المعماري](/services/architectural-design)", "تصميم داخلي وخارجي من الفكرة والمخطط العام حتى مستندات التنفيذ."],
+      ["[التصور ثلاثي الأبعاد](/services/3d-visualization)", "رندرات واقعية ومشاهد جوية وجولات معمارية سينمائية."],
+      ["[التجارب التفاعلية](/services/interactive-services)", "جولات الواقع الافتراضي 360° والجولات عبر المتصفح ومستكشف العقارات وشاشات العرض المزدوجة والمنزل الذكي الافتراضي."],
+      ["[الهوية التجارية](/services/branding)", "هويات المشاريع وأنظمتها البصرية للعقارات."],
+      ["[التسويق](/services/marketing)", "المواقع الإلكترونية والتسويق الرقمي وحملات الإطلاق."],
     ],
-    whereHeading: "/ أين نعمل",
+    allServices: "جميع الخدمات",
+    seeProjects: "شاهد مشاريعنا",
+    whereEyebrow: "/ أسواقنا",
+    whereHeading1: "أين نعمل.",
+    whereHeading2: "من إسلام آباد وجدة.",
+    whereBody: "استوديوهات معمار شركة عمارة وتصور دولية لها مكتبان في إسلام آباد وجدة، وتمتد أعمالها من التصور البصري للمخططات العامة في باكستان إلى الأبراج في دبي والرياض.",
     where: [
       {
         region: "pakistan",
         label: "باكستان",
-        body: "تأسست استوديوهات معمار في إسلام آباد عام 2019. ومن أعمالها في باكستان المخططان العامان لتلال فيصل وفيصل تاون 2 في إسلام آباد، وإتش إم آر في كراتشي، وليك سيتي في لاهور.",
+        body: "تأسست استوديوهات معمار في إسلام آباد عام 2019. ومن أعمالها في باكستان التصور البصري للمخططين العامين ل[تلال فيصل](/projects/faisal-hills) و[فيصل تاون 2](/projects/faisal-town-ii) في إسلام آباد، ولمشروعي [إتش إم آر](/projects/hmr) في كراتشي و[ليك سيتي](/projects/lake-city) في لاهور.",
       },
       {
         region: "uae",
         label: "الإمارات",
-        body: "ستة مشاريع في دبي، منها كارما ترينيتي وآرك ريزيدنسز وعامر الغرير.",
+        body: "ستة مشاريع في دبي، منها [كارما ترينيتي](/projects/karma-trinity) و[آرك ريزيدنسز](/projects/aark-residences) و[عامر الغرير](/projects/amer-al-ghurair).",
       },
       {
         region: "saudiArabia",
         label: "السعودية",
-        body: "تعمل استوديوهات معمار مع المطورين في الرياض وجدة، ومن أبراجها نانا 222 في الرياض.",
+        body: "تعمل استوديوهات معمار مع المطورين في الرياض وجدة، ومن أبراجها [نانا 222](/projects/nana-222) في الرياض.",
       },
       {
         region: "usa",
         label: "الولايات المتحدة",
-        body: "تصور بصري للمطورين في الولايات المتحدة، منه نومي داون تاون في ميامي والتصاميم الداخلية لمساكن الحديقة.",
+        body: "تصور بصري للمطورين في الولايات المتحدة، منه [نومي داون تاون](/projects/nomi-downtown) في ميامي والتصاميم الداخلية ل[مساكن الحديقة](/projects/the-garden-residences).",
       },
       {
         region: "middleEast",
         label: "الشرق الأوسط",
-        body: "كل مشاريعنا في الإمارات والسعودية وعُمان في مكان واحد، ومنها حديقة العامرات في مسقط.",
+        body: "كل مشاريعنا في الإمارات والسعودية وعُمان في مكان واحد، ومنها [حديقة العامرات](/projects/amerat-park) في مسقط.",
       },
     ],
     faqEyebrow: "/ أسئلة شائعة",
@@ -299,8 +396,7 @@ export const aboutContent: Record<Locale, AboutCopy> = {
     faqs: [
       {
         question: "ما هي استوديوهات معمار؟",
-        answer:
-          "استوديوهات معمار استوديو للعمارة والتصور ثلاثي الأبعاد. يعمل فريق متعدد التخصصات من المعماريين وفناني التصور والمصممين على مشاريع سكنية وضيافية وتجارية وعامة، من التصميم المعماري إلى الرندرات الواقعية والأفلام السينمائية والجولات الافتراضية والهوية التجارية.",
+        answer: "استوديوهات معمار استوديو للتصور المعماري والتصميم، تأسست في إسلام آباد عام 2019. ويعمل فريقها على [التصميم المعماري](/services/architectural-design) و[التصور ثلاثي الأبعاد](/services/3d-visualization) و[التجارب التفاعلية](/services/interactive-services) و[الهوية التجارية](/services/branding) و[التسويق](/services/marketing) للمشاريع العقارية.",
       },
       {
         question: "متى وأين تأسست استوديوهات معمار؟",
@@ -312,12 +408,18 @@ export const aboutContent: Record<Locale, AboutCopy> = {
       },
       {
         question: "أين تعمل استوديوهات معمار؟",
-        answer: "مقر الاستوديو في إسلام آباد، وقد أنجز مشاريع في باكستان والإمارات والسعودية وعُمان ونيجيريا والولايات المتحدة، للمطورين والمعماريين وفرق العقارات.",
+        answer: "تعمل استوديوهات معمار من مكتبيها في إسلام آباد وجدة، وقد أنجزت مشاريع في باكستان والإمارات والسعودية وعُمان ونيجيريا والولايات المتحدة للمطورين والمعماريين وفرق العقارات.",
       },
       {
-        question: "كيف أبدأ مشروعاً مع استوديوهات معمار؟",
-        answer: "أرسل مخططاتك وموجزاً مختصراً وجدولك الزمني عبر صفحة التواصل أو احجز اجتماعاً، وسيعود إليك الفريق بأسئلته وبعرض سعر مفصل بالبنود.",
+        question: "من يعمل في استوديوهات معمار؟",
+        answer: "فريق تصميم متعدد التخصصات من المعماريين وفناني الرندر ومحرّكي الرسوم ومطوري التجارب التفاعلية ومصممي الهوية والمسوّقين. تعرّف عليهم في [صفحة الاستوديو](/about-us/studio).",
       },
     ],
+    cta: {
+      eyebrow: "/ كن شريكنا",
+      heading1: "تخطط لمشروع تطويري؟",
+      heading2: "تحدّث مع الاستوديو.",
+      body: "تعمل استوديوهات معمار مع المطورين والمعماريين على إطلاق مشروع واحد أو في شراكات طويلة الأمد. أرسل مخططاتك وموجزاً مختصراً، وسيرد عليك أحد المعماريين خلال يوم عمل واحد.",
+    },
   },
 };

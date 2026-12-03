@@ -6,7 +6,7 @@ import { localizeDigits, type Locale } from "@/i18n/config";
 
 export default function AnimatedStatValue({ value, locale = "en" }: { value: string; locale?: Locale }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-12%" });
+  const inView = useInView(ref, { once: true, margin: "-12% 0px -12% 0px" });
   const reduceMotion = useReducedMotion();
   const target = Number.parseInt(value, 10);
   const suffix = value.replace(String(target), "");

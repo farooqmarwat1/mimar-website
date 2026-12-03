@@ -1,5 +1,6 @@
 import "server-only";
 import { aboutContent } from "@/content/pages/about-us";
+import { stripInlineLinks } from "@/lib/content-blocks";
 import { serviceDetails, servicePath } from "@/lib/service-details";
 import { contact, contactPhones, faqs, offices, projects, services, siteConfig, stats } from "@/lib/site-config";
 import type { Locale } from "@/i18n/config";
@@ -32,9 +33,9 @@ function websiteFacts(): string {
     .map((f) => `Q: ${f.question} A: ${f.answer}`)
     .join("\n");
 
-  return `ABOUT THE COMPANY (${site}/about-us/)
+  return stripInlineLinks(`ABOUT THE COMPANY (${site}/about-us/)
 ${about.aboutBody}
-${about.studioNotes[0][1]}
+${about.teamBody}
 Mission: ${about.missionBody}
 Vision: ${about.visionBody}
 Founder: ${about.founderFirst} ${about.founderLast}
@@ -56,7 +57,7 @@ PROJECTS (${site}/projects/)
 ${projects.map((p) => `- ${p.title}: ${p.category}, ${p.location}, ${p.year}`).join("\n")}
 
 FREQUENTLY ASKED QUESTIONS
-${faqLines}`;
+${faqLines}`);
 }
 
 export function assistantSystemPrompt(lang: Locale): string {
