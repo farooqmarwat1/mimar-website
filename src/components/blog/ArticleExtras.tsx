@@ -99,6 +99,26 @@ function articleTopic(page: SiteArticle): Topic {
   return [...(page.categories ?? []), listed, ...page.path.split("/")].find(isTopic) ?? "general";
 }
 
+/**
+ * Wording of the dark sidebar box. Animation and walkthrough articles get their own (with a link to the
+ * cinematics page, which the body text only reaches far down); other articles follow their blog category.
+ * 3d-visualization and general articles keep the default "Need renders for your project?".
+ */
+const ANIMATION_PATH = /animation|walkthrough|cinematic/;
+
+export function articleSidebar(page: SiteArticle, lang: Locale) {
+  const copy = getDictionary(lang).legacyArticle;
+  const animation = ANIMATION_PATH.test(page.path);
+  const topic = articleTopic(page);
+  const own = animation ? copy.sidebarTopics.animation : topic in copy.sidebarTopics ? copy.sidebarTopics[topic as keyof typeof copy.sidebarTopics] : undefined;
+  return {
+    title: own?.title ?? copy.sidebarTitle,
+    body: own?.body ?? copy.sidebarBody,
+    button: copy.sidebarButton,
+    link: animation ? { href: localeHref(lang, "/services/3d-visualization/cinematics"), label: copy.sidebarCinematicsLink } : undefined,
+  };
+}
+
 /** Closing banner of an article: a render behind the title, the points and the two buttons. */
 export function ArticleCta({ page, lang }: { page: SiteArticle; lang: Locale }) {
   const copy = getDictionary(lang).legacyArticle;

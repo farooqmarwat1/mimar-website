@@ -173,6 +173,15 @@ const en = {
     sidebarTitle: "Need renders for your project?",
     sidebarBody: "We reply within one working day.",
     sidebarButton: "Get a quote",
+    // Sidebar box wording that follows the article (8 Dec 2026): animation and walkthrough articles, else the
+    // blog category. 3d-visualization and general articles keep sidebarTitle / sidebarBody above.
+    sidebarTopics: {
+      animation: { title: "Planning a 3D animation or walkthrough?", body: "Tell us about your project. We reply within one working day." },
+      architecture: { title: "Planning a new building?", body: "Send your plans or sketches. We reply within one working day." },
+      "vr-real-estate": { title: "Let buyers walk through it first.", body: "Tell us about your project. We reply within one working day." },
+      "real-estate-tech": { title: "Selling off-plan?", body: "Tell us about your project. We reply within one working day." },
+    },
+    sidebarCinematicsLink: "See our architectural animation",
     ctaEyebrow: "3D visualization studio",
     // Banner heading by blog category; `general` for articles in none.
     ctaTitles: {
