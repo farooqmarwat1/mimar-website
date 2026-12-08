@@ -12,6 +12,15 @@ type StudioCopy = {
   heroTitle: string;
   heroBody: string;
   heroCta: string;
+  /** Intro under the hero: who the studio is and where, from facts already on /about-us. */
+  introEyebrow: string;
+  introHeading1: string;
+  introHeading2: string;
+  introBody1: string;
+  introBody2: string;
+  introLinks: { label: string; href: string }[];
+  introFacts: { label: string; value: string; detail: string }[];
+  ceoName: string;
   ceoEyebrow: string;
   ceoHeading1: string;
   ceoHeading2: string;
@@ -29,7 +38,9 @@ type StudioCopy = {
   cultureHeading2: string;
   cultureBody1: string;
   cultureBody2: string;
-  photos: { src: string; alt: string; caption: string }[];
+  /** Office and team photos for the two drifting strips (old site's careers page and the T: drive website assets, Dec 2026). */
+  gallery: { src: string; alt: string }[];
+  heroVideoLabel: string;
 };
 
 export const studioContent: Record<Locale, StudioCopy> = {
@@ -45,6 +56,24 @@ export const studioContent: Record<Locale, StudioCopy> = {
     heroTitle: "Studio",
     heroBody: "The people and environment behind Mimar Studios. Meet the thinking, collaboration, and creative energy that shape our work.",
     heroCta: "Explore the studio",
+    introEyebrow: "/ The studio",
+    introHeading1: "An architecture and visualization studio ",
+    introHeading2: "in Islamabad.",
+    introBody1: "Mimar Studios was founded in 2019 at the National Incubation Center in Islamabad by architect Naqi Ejaz. Today the team works from the National Science & Technology Park (NSTP) at NUST, H-12, Islamabad.",
+    introBody2: "Architects, 3D visualizers, developers and designers work side by side here on architectural design, 3D rendering, VR 360 tours and interactive real estate experiences for developers in Pakistan, the UAE, Saudi Arabia and the USA.",
+    introLinks: [
+      { label: "3D visualization", href: "/services/3d-visualization" },
+      { label: "Architectural design", href: "/services/architectural-design" },
+      { label: "Interactive services", href: "/services/interactive-services" },
+      { label: "3D visualization in Pakistan", href: "/3d-visualization-services-pakistan" },
+    ],
+    introFacts: [
+      { label: "Founded", value: "2019", detail: "National Incubation Center, Islamabad" },
+      { label: "Founder", value: "Naqi Ejaz", detail: "Architect, founder and CEO" },
+      { label: "Studio", value: "NSTP, NUST", detail: "H-12, Islamabad, Pakistan" },
+      { label: "Team", value: "Multidisciplinary", detail: "Architects, visualizers, developers, designers" },
+    ],
+    ceoName: "Naqi Ejaz, Founder & CEO, Mimar Studios",
     ceoEyebrow: "/ 01 — CEO message",
     ceoHeading1: "A note from ",
     ceoHeading2: "our founder.",
@@ -68,9 +97,20 @@ export const studioContent: Record<Locale, StudioCopy> = {
     cultureHeading2: "Mimar.",
     cultureBody1: "At mimAR, it’s our amazing team that shapes our unique culture. We’re all about creating a workplace where everyone feels valued and supported.",
     cultureBody2: "We want our employees to grow both personally and professionally while connecting with each other. Our goal is to foster a supportive environment where our employees can thrive and contribute to our overarching mission.",
-    photos: [
-      { src: "/about/studio/studio-lounge.jpg", alt: "A moment in the Mimar studio lounge", caption: "Studio life" },
-      { src: "/about/studio/team-moment.jpg", alt: "Mimar team members at a studio gathering", caption: "Working together" },
+    heroVideoLabel: "Drone video of the Mimar Studios team on a winter trip",
+    gallery: [
+      { src: "/about/studio/mimar-studios-team-working-islamabad-office.webp", alt: "Mimar Studios team working together at their desks in the Islamabad office" },
+      { src: "/about/studio/mimar-studios-team-group-photo-pakistan-flag.webp", alt: "Mimar Studios team group photo on a lawn with the Pakistan flag" },
+      { src: "/about/studio/mimar-studios-team-hec-grant-islamabad-office.webp", alt: "Mimar Studios team in the Islamabad office with a Higher Education Commission grant cheque" },
+      { src: "/about/studio/mimar-studios-vr-apartment-walkthrough-review.webp", alt: "Team member in a VR headset reviewing a 3D apartment walkthrough on a screen" },
+      { src: "/about/studio/mimar-studios-team-award-trophies.webp", alt: "Mimar Studios team holding award trophies at a studio event" },
+      { src: "/about/studio/mimar-studios-team-snow-trip.webp", alt: "Mimar Studios team having a snowball fight on a winter team trip" },
+      { src: "/about/studio/mimar-studios-architects-design-review.webp", alt: "Three Mimar Studios colleagues reviewing design work on a laptop" },
+      { src: "/about/studio/mimar-studios-team-expo-stand-guests.webp", alt: "Mimar Studios team with guests at the studio's exhibition stand" },
+      { src: "/about/studio/mimar-studios-event-presentation.webp", alt: "Presentation at a Mimar Studios event in front of a screen" },
+      { src: "/about/studio/mimar-studios-office-tour-visitors.webp", alt: "A Mimar Studios team member showing visitors around the open-plan office" },
+      { src: "/about/studio/mimar-studios-team-new-year-celebration.webp", alt: "Mimar Studios team celebrating the new year with balloons and a cake" },
+      { src: "/about/studio/mimar-studios-visitors-studio-lounge.webp", alt: "Visitors talking with a Mimar Studios team member in the studio lounge" },
     ],
   },
   ar: {
@@ -85,6 +125,24 @@ export const studioContent: Record<Locale, StudioCopy> = {
     heroTitle: "الاستوديو",
     heroBody: "الأشخاص والبيئة التي تقف خلف استوديوهات معمار. تعرّف على التفكير والتعاون والطاقة الإبداعية التي تُشكّل أعمالنا.",
     heroCta: "استكشف الاستوديو",
+    introEyebrow: "/ الاستوديو",
+    introHeading1: "استوديو للعمارة والتصور البصري ",
+    introHeading2: "في إسلام آباد.",
+    introBody1: "تأسست استوديوهات معمار عام 2019 في المركز الوطني للاحتضان في إسلام آباد على يد المعماري نقي إجاز. ويعمل الفريق اليوم من المجمّع الوطني للعلوم والتكنولوجيا (NSTP) في جامعة NUST، قطاع H-12، إسلام آباد.",
+    introBody2: "يعمل هنا معماريون وفنانو تصور ثلاثي الأبعاد ومطورون ومصممون جنباً إلى جنب في التصميم المعماري والرندر ثلاثي الأبعاد وجولات الواقع الافتراضي 360 والتجارب العقارية التفاعلية لمطورين في باكستان والإمارات والسعودية والولايات المتحدة.",
+    introLinks: [
+      { label: "التصور ثلاثي الأبعاد", href: "/services/3d-visualization" },
+      { label: "التصميم المعماري", href: "/services/architectural-design" },
+      { label: "الخدمات التفاعلية", href: "/services/interactive-services" },
+      { label: "التصور ثلاثي الأبعاد في باكستان", href: "/3d-visualization-services-pakistan" },
+    ],
+    introFacts: [
+      { label: "التأسيس", value: "2019", detail: "المركز الوطني للاحتضان، إسلام آباد" },
+      { label: "المؤسس", value: "نقي إجاز", detail: "معماري، المؤسس والرئيس التنفيذي" },
+      { label: "الاستوديو", value: "NSTP، NUST", detail: "H-12، إسلام آباد، باكستان" },
+      { label: "الفريق", value: "متعدد التخصصات", detail: "معماريون وفنانو تصور ومطورون ومصممون" },
+    ],
+    ceoName: "نقي إجاز، المؤسس والرئيس التنفيذي لاستوديوهات معمار",
     ceoEyebrow: "/ 01 — رسالة الرئيس التنفيذي",
     ceoHeading1: "كلمة من ",
     ceoHeading2: "مؤسسنا.",
@@ -108,9 +166,20 @@ export const studioContent: Record<Locale, StudioCopy> = {
     cultureHeading2: "معمار.",
     cultureBody1: "في معمار، فريقنا المذهل هو من يصنع ثقافتنا الفريدة. نحرص على بناء مكان عمل يشعر فيه الجميع بالتقدير والدعم.",
     cultureBody2: "نريد لموظفينا أن ينموا شخصياً ومهنياً وأن يتواصلوا مع بعضهم. هدفنا تعزيز بيئة داعمة يزدهر فيها موظفونا ويساهمون في رسالتنا الكبرى.",
-    photos: [
-      { src: "/about/studio/studio-lounge.jpg", alt: "لحظة في صالة استوديو معمار", caption: "الحياة في الاستوديو" },
-      { src: "/about/studio/team-moment.jpg", alt: "أعضاء فريق معمار في لقاء بالاستوديو", caption: "نعمل معاً" },
+    heroVideoLabel: "فيديو بطائرة مسيّرة لفريق استوديوهات معمار في رحلة شتوية",
+    gallery: [
+      { src: "/about/studio/mimar-studios-team-working-islamabad-office.webp", alt: "فريق استوديوهات معمار يعمل معاً على مكاتبهم في مكتب إسلام آباد" },
+      { src: "/about/studio/mimar-studios-team-group-photo-pakistan-flag.webp", alt: "صورة جماعية لفريق استوديوهات معمار على العشب مع علم باكستان" },
+      { src: "/about/studio/mimar-studios-team-hec-grant-islamabad-office.webp", alt: "فريق استوديوهات معمار في مكتب إسلام آباد مع شيك منحة من لجنة التعليم العالي" },
+      { src: "/about/studio/mimar-studios-vr-apartment-walkthrough-review.webp", alt: "أحد أعضاء الفريق يرتدي نظارة واقع افتراضي ويراجع جولة ثلاثية الأبعاد داخل شقة على الشاشة" },
+      { src: "/about/studio/mimar-studios-team-award-trophies.webp", alt: "فريق استوديوهات معمار يحمل جوائز في فعالية بالاستوديو" },
+      { src: "/about/studio/mimar-studios-team-snow-trip.webp", alt: "فريق استوديوهات معمار في معركة كرات ثلج خلال رحلة شتوية للفريق" },
+      { src: "/about/studio/mimar-studios-architects-design-review.webp", alt: "ثلاثة زملاء في استوديوهات معمار يراجعون أعمال التصميم على حاسوب محمول" },
+      { src: "/about/studio/mimar-studios-team-expo-stand-guests.webp", alt: "فريق استوديوهات معمار مع الضيوف في جناح الاستوديو بالمعرض" },
+      { src: "/about/studio/mimar-studios-event-presentation.webp", alt: "عرض تقديمي في فعالية لاستوديوهات معمار أمام شاشة" },
+      { src: "/about/studio/mimar-studios-office-tour-visitors.webp", alt: "أحد أعضاء فريق استوديوهات معمار يرافق الزوار في جولة داخل المكتب المفتوح" },
+      { src: "/about/studio/mimar-studios-team-new-year-celebration.webp", alt: "فريق استوديوهات معمار يحتفل بالعام الجديد بالبالونات والكعكة" },
+      { src: "/about/studio/mimar-studios-visitors-studio-lounge.webp", alt: "زوار يتحدثون مع أحد أعضاء فريق استوديوهات معمار في صالة الاستوديو" },
     ],
   },
 };
