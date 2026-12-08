@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/ui/Link";
-import { ArticleCta, KeepReading } from "@/components/blog/ArticleExtras";
+import { ArticleCta, KeepReading, articleSidebar } from "@/components/blog/ArticleExtras";
 import { splitInlineLinks } from "@/lib/content-blocks";
 import { finalInternalPath } from "@/lib/internal-redirects";
 import { linkedText } from "@/components/ui/LinkedText";
@@ -108,6 +108,7 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
   const writer = pageWriter(page);
   // One link to the service page this article is about (src/lib/article-service.ts).
   const service = articleService({ path: page.path, categories: articleCategories(page) });
+  const sidebar = articleSidebar(page, lang);
 
   const sectionList = (
     <ol className="grid gap-1 border-s border-line">
@@ -183,9 +184,12 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
               </nav>
             )}
             <div className="rounded-2xl bg-ink p-5 text-paper">
-              <p className="text-lg font-medium leading-snug tracking-tight rtl:tracking-normal">{copy.sidebarTitle}</p>
-              <p className="mt-2 text-sm text-paper/70">{copy.sidebarBody}</p>
-              <Link href={localeHref(lang, "/contact")} data-quote="article-sidebar" className="button-pill mt-4 text-paper">{copy.sidebarButton}</Link>
+              <p className="text-lg font-medium leading-snug tracking-tight rtl:tracking-normal">{sidebar.title}</p>
+              <p className="mt-2 text-sm text-paper/70">{sidebar.body}</p>
+              <Link href={localeHref(lang, "/contact")} data-quote="article-sidebar" className="button-pill mt-4 text-paper">{sidebar.button}</Link>
+              {sidebar.link && (
+                <Link href={sidebar.link.href} className="mt-4 block text-sm text-paper/80 underline underline-offset-4 hover:text-accent">{sidebar.link.label}</Link>
+              )}
             </div>
           </div>
         </aside>
