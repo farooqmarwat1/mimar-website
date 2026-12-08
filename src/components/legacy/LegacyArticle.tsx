@@ -110,6 +110,19 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
   const service = articleService({ path: page.path, categories: articleCategories(page) });
   const sidebar = articleSidebar(page, lang);
 
+  // The dark quote box: in the leading column on wide screens, and (same wording) under the intro on phones
+  // and tablets, where that column is hidden. `source` names the spot for analytics (data-quote).
+  const quoteBox = (source: string, className = "") => (
+    <div className={`rounded-2xl bg-ink p-5 text-paper ${className}`.trim()}>
+      <p className="text-lg font-medium leading-snug tracking-tight rtl:tracking-normal">{sidebar.title}</p>
+      <p className="mt-2 text-sm text-paper/70">{sidebar.body}</p>
+      <Link href={localeHref(lang, "/contact")} data-quote={source} className="button-pill mt-4 text-paper">{sidebar.button}</Link>
+      {sidebar.link && (
+        <Link href={sidebar.link.href} className="mt-4 block text-sm text-paper/80 underline underline-offset-4 hover:text-accent">{sidebar.link.label}</Link>
+      )}
+    </div>
+  );
+
   const sectionList = (
     <ol className="grid gap-1 border-s border-line">
       {sections.map((section) => (
@@ -183,14 +196,7 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
                 {sectionList}
               </nav>
             )}
-            <div className="rounded-2xl bg-ink p-5 text-paper">
-              <p className="text-lg font-medium leading-snug tracking-tight rtl:tracking-normal">{sidebar.title}</p>
-              <p className="mt-2 text-sm text-paper/70">{sidebar.body}</p>
-              <Link href={localeHref(lang, "/contact")} data-quote="article-sidebar" className="button-pill mt-4 text-paper">{sidebar.button}</Link>
-              {sidebar.link && (
-                <Link href={sidebar.link.href} className="mt-4 block text-sm text-paper/80 underline underline-offset-4 hover:text-accent">{sidebar.link.label}</Link>
-              )}
-            </div>
+            {quoteBox("article-sidebar")}
           </div>
         </aside>
 
@@ -202,6 +208,7 @@ export default function LegacyArticle({ page, lang = "en" }: { page: SiteArticle
             </details>
           )}
           <p className="mb-8 border-s-2 border-accent ps-5 text-lg leading-relaxed text-ink md:text-xl">{show(page.description)}</p>
+          {quoteBox("article-sidebar-mobile", "mb-8 lg:hidden")}
 
           {page.blocks.map((block, index) => {
             if (block.type === "img") {
