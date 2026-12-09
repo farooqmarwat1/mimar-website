@@ -14,7 +14,6 @@ import { localizedBreadcrumb } from "@/lib/page-helpers";
 import { servicesContent } from "@/content/pages/services";
 import { localeHref, localizeDigitsDeep, type Locale } from "@/i18n/config";
 import { projectCoverAlt } from "@/lib/project-alt";
-import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 const projectSlugs = ["aark-residences", "amerat-park", "nana-222", "nomi-downtown", "faisal-town-ii", "abuja"];
 
@@ -95,7 +94,6 @@ export default function ServicesView({ lang = "en" }: { lang?: Locale }) {
 
       <FaqSection items={c.faqs} lang={lang} />
 
-      <LatestArticles lang={lang} />
 
       <ConsultationCta lang={lang} heading={[c.closingHeading1, c.closingHeading2]} body={c.closingBody} bordered={false} longHeading />
     </div>

@@ -16,7 +16,6 @@ import { projectCoverAlt } from "@/lib/project-alt";
 import { serviceImageAlt } from "@/lib/service-alt";
 import Num from "@/i18n/Num";
 import RegionLinks from "@/components/regions/RegionLinks";
-import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 /**
  * Shared layout for /services/{slug} and /services/interactive-services/{slug},
@@ -292,7 +291,6 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
         </div>
       </section>
 
-      <LatestArticles lang={lang} />
 
       {nextService && (
         <Link href={localeHref(lang, servicePath(nextService.slug))} className="group relative block min-h-[16rem] overflow-hidden bg-ink text-paper md:min-h-[20rem]">
