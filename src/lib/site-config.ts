@@ -140,7 +140,7 @@ export const projects: Project[] = [
   {
     slug: "amer-al-ghurair",
     title: "Amer Al Ghurair",
-    category: "3D Visualization",
+    category: "Landscape Design",
     summary: "A refined architectural visualization study focused on material, light and arrival experience.",
     cover: "/projects/catalog/amer-al-ghurair/image-1.webp",
     featured: false,
@@ -152,7 +152,7 @@ export const projects: Project[] = [
   {
     slug: "amerat-park",
     title: "Amerat Park",
-    category: "Architectural Design",
+    category: "Landscape Design",
     summary: "A public landscape and leisure destination visualized from boulevard to amphitheatre and aerial scale.",
     cover: "/projects/catalog/amerat-park/image-3.webp",
     featured: true,
@@ -188,7 +188,7 @@ export const projects: Project[] = [
   {
     slug: "h-and-s",
     title: "H&S",
-    category: "3D Visualization",
+    category: "Interior Design",
     summary: "A compact architectural visualization set exploring the project across complementary exterior viewpoints.",
     cover: "/projects/catalog/h-and-s/image-2.webp",
     featured: false,
@@ -200,7 +200,7 @@ export const projects: Project[] = [
   {
     slug: "karma-trinity",
     title: "Karma Trinity",
-    category: "3D Visualization",
+    category: "Interior Design",
     summary: "A complete residential marketing set spanning architecture, lobby and podium amenities.",
     cover: "/projects/catalog/karma-trinity/image-5.webp",
     featured: false,
@@ -212,7 +212,7 @@ export const projects: Project[] = [
   {
     slug: "nana-222",
     title: "NANA 222",
-    category: "3D Visualization",
+    category: "Architectural Design",
     summary: "A bold contemporary development visualized as a concise architectural campaign.",
     cover: "/projects/catalog/nana-222/image-1.webp",
     featured: true,
@@ -248,13 +248,13 @@ export const projects: Project[] = [
     gallery: projectGallery("the-garden-residences", 4),
   },
   {
-    slug: "360-residences", title: "360 Residences", category: "3D Visualization",
+    slug: "360-residences", title: "360 Residences", category: "Interior Design",
     summary: "A residential project visualized across a focused series of exterior views.",
     cover: "/projects/catalog/360-residences/image-1.webp", featured: false, year: 2025,
     location: "Pakistan", span: 7, gallery: projectGallery("360-residences", 5),
   },
   {
-    slug: "aurum-one", title: "Aurum One", category: "3D Visualization",
+    slug: "aurum-one", title: "Aurum One", category: "Interior Design",
     summary: "A premium development presented through a cinematic architectural visualization set.",
     cover: "/projects/catalog/aurum-one/image-1.webp", featured: false, year: 2025,
     location: "Pakistan", span: 5, gallery: projectGallery("aurum-one", 3),
@@ -266,19 +266,19 @@ export const projects: Project[] = [
     location: "Pakistan", span: 7, gallery: projectGallery("cafe-interior", 4),
   },
   {
-    slug: "dha-multan-highrise", title: "DHA Multan Highrise", category: "3D Visualization",
+    slug: "dha-multan-highrise", title: "DHA Multan Highrise", category: "Architectural Design",
     summary: "A high-rise residential concept visualized for a clear and compelling market presence.",
     cover: "/projects/catalog/dha-multan-highrise/image-1.webp", featured: false, year: 2025,
     location: "Multan, Pakistan", span: 7, gallery: projectGallery("dha-multan-highrise", 3),
   },
   {
-    slug: "faisal-hills", title: "Faisal Hills", category: "Architectural Design",
+    slug: "faisal-hills", title: "Faisal Hills", category: "3D Visualization",
     summary: "A large-scale masterplan visualized from civic centre and boulevard to park and golf course.",
     cover: "/projects/catalog/faisal-hills/image-5.webp", featured: false, year: 2025,
     location: "Islamabad, Pakistan", span: 5, gallery: projectGallery("faisal-hills", 5),
   },
   {
-    slug: "faisal-town-ii", title: "Faisal Town II", category: "Architectural Design",
+    slug: "faisal-town-ii", title: "Faisal Town II", category: "3D Visualization",
     summary: "A wide-ranging urban development study covering its CBD, lake district and stadium.",
     cover: "/projects/catalog/faisal-town-ii/image-1.webp", featured: true, year: 2025,
     location: "Islamabad, Pakistan", span: 7, gallery: projectGallery("faisal-town-ii", 6),
