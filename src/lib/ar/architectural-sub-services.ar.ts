@@ -42,7 +42,7 @@ export const architecturalSubServicesAr: Record<string, DeepPartial<Architectura
     cta: webToursCta,
   },
   "interior-design-services": {
-    seoTitle: "خدمات التصميم الداخلي في باكستان - معمار",
+    seoTitle: "خدمات التصميم الداخلي في باكستان | استوديوهات معمار",
     seoDescription:
       "حوّل مساحتك مع خدمات التصميم الداخلي المتخصصة في باكستان. نبتكر مساحات جميلة وعملية تناسب ذوقك واحتياجاتك.",
     title: "خدمات التصميم الداخلي",
@@ -56,7 +56,7 @@ export const architecturalSubServicesAr: Record<string, DeepPartial<Architectura
     cta: webToursCta,
   },
   "urban-planning": {
-    seoTitle: "التخطيط العمراني - معمار",
+    seoTitle: "التخطيط العمراني | استوديوهات معمار",
     seoDescription:
       "في معمار، تُكرَّس خدمات التخطيط العمراني لدينا لبناء مجتمعات منظّمة ومستدامة وصالحة للعيش، توازن بين النمو والمسؤولية البيئية.",
     title: "التخطيط العمراني",
@@ -74,7 +74,7 @@ export const architecturalSubServicesAr: Record<string, DeepPartial<Architectura
     cta: webToursCta,
   },
   "smart-topography-survey": {
-    seoTitle: "المسح الطبوغرافي الذكي - معمار",
+    seoTitle: "المسح الطبوغرافي الذكي | استوديوهات معمار",
     seoDescription:
       "الدقة من الأرض إلى التصميم. نوظّف تقنيات الطائرات المسيّرة وأنظمة الليدار (LiDAR) لتوفير بيانات تضاريس عالية الدقة تدعم قرارات التصميم المعماري والتخطيط العمراني.",
     title: "المسح الطبوغرافي الذكي",

@@ -68,7 +68,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
   },
   "interior-design-services": {
     slug: "interior-design-services",
-    seoTitle: "Interior Design Services in Pakistan - mimAR",
+    seoTitle: "Interior Design Services in Pakistan | Mimar Studios",
     seoDescription: "Transform your space with our expert interior design services in Pakistan. We create beautiful, functional spaces tailored to your style and needs.",
     title: "Interior Design Services",
     tagline: "Creativity and Innovation",
@@ -98,7 +98,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
   },
   "urban-planning": {
     slug: "urban-planning",
-    seoTitle: "Urban Planning - mimAR",
+    seoTitle: "Urban Planning Services | Mimar Studios",
     seoDescription: "Urban planning services for well-organized, sustainable and livable communities that balance growth with environmental responsibility.",
     title: "Urban Planning",
     tagline: "Shaping Sustainable and Livable Communities",
@@ -127,7 +127,7 @@ export const architecturalSubServices: Record<string, ArchitecturalSubService> =
   },
   "smart-topography-survey": {
     slug: "smart-topography-survey",
-    seoTitle: "Smart Topography Survey - mimAR",
+    seoTitle: "Smart Topography Survey | Mimar Studios",
     seoDescription: "Smart topography surveys with drones and LiDAR: high-fidelity terrain data for informed architectural and urban planning decisions.",
     title: "Smart Topography Survey",
     tagline: "Shaping Designs with Topographic Precision",
