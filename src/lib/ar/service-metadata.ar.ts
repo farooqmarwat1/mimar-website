@@ -10,10 +10,10 @@ export const serviceSeoAr: Record<string, { title: string; description: string; 
   // corrected (studio name, grammar, punctuation) and with "الإظهار المعماري", the usual Arabic
   // term for architectural rendering, which the site did not use anywhere. English is unchanged.
   "architectural-design": {
-    title: "خدمات التصميم المعماري والتخطيط الحضري | استوديوهات معمار",
+    title: "خدمات التصميم المعماري والتخطيط العمراني | استوديوهات معمار",
     description:
       "حوّل أفكارك إلى واقع مع خدمات التصميم المعماري من استوديوهات معمار: من الرسم التخطيطي الأول وحتى المخططات التنفيذية الجاهزة للمقاول.",
-    keywords: ["خدمات التصميم المعماري", "شركة تصميم معماري", "مكتب تصميم معماري", "التخطيط الحضري", "التصميم الداخلي"],
+    keywords: ["خدمات التصميم المعماري", "شركة تصميم معماري", "مكتب تصميم معماري", "التخطيط العمراني", "التصميم الداخلي"],
   },
   "3d-visualization": {
     title: "خدمات التصور ثلاثي الأبعاد والإظهار المعماري | معمار",

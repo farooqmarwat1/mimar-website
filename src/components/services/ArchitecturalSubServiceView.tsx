@@ -10,7 +10,7 @@ import {
   subServiceJsonLd,
 } from "@/components/services/shared";
 import Reveal from "@/components/ui/Reveal";
-import { isRtl, localeHref, localizeDigits, type Locale } from "@/i18n/config";
+import { isRtl, localeHref, localizeDigits, pick, type Locale } from "@/i18n/config";
 import { localizeArchitecturalSubService } from "@/lib/ar/localized-sub-services";
 import { getServiceUi } from "@/lib/ar/service-ui";
 import { serviceImageAlt } from "@/lib/service-alt";
@@ -68,6 +68,13 @@ export default function ArchitecturalSubServiceView({ service: baseService, lang
               <p className={index === 0 ? leadClass(lang) : "section-body mt-6 max-w-xl text-lg"}>{paragraph}</p>
             </Reveal>
           ))}
+          <Reveal delay={0.15}>
+            <p className="section-body mt-6 max-w-xl text-sm">
+              {pick(lang, "Part of our ", "جزء من ")}
+              <Link href={localeHref(lang, `/services/${architecturalDesignSlug}`)} className="underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent">{pick(lang, "architectural design services", "خدمات التصميم المعماري")}</Link>
+              {pick(lang, ".", " لدينا.")}
+            </p>
+          </Reveal>
         </div>
       </section>
 

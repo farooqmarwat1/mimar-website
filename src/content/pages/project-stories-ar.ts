@@ -10,7 +10,7 @@ const img = (slug: string, n: number) => `/projects/catalog/${slug}/image-${n}.w
 const service = {
   visualization: { path: "/services/3d-visualization", label: "خدمات التصور ثلاثي الأبعاد" },
   interior: { path: "/services/architectural-design/interior-design-services", label: "خدمات التصميم الداخلي" },
-  urban: { path: "/services/architectural-design/urban-planning", label: "خدمات التخطيط الحضري" },
+  urban: { path: "/services/architectural-design/urban-planning", label: "خدمات التخطيط العمراني" },
   architecture: { path: "/services/architectural-design", label: "خدمات التصميم المعماري" },
 };
 
