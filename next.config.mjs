@@ -142,6 +142,10 @@ const nextConfig = {
       { protocol: "https", hostname: "drive.google.com", pathname: "/thumbnail" },
       // Blog cover images uploaded in /admin (Firebase Storage download URLs).
       { protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/**" },
+      // The studio's latest Instagram posts on /about-us/studio (src/lib/instagram.ts); Meta serves the pictures
+      // from scontent-*.cdninstagram.com or *.fbcdn.net, depending on the account.
+      { protocol: "https", hostname: "**.cdninstagram.com" },
+      { protocol: "https", hostname: "**.fbcdn.net" },
     ],
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85, 90],
