@@ -15,7 +15,7 @@ const cards: Omit<ServiceCard, "href">[] = [
     title: "Architectural Design",
     slug: "architectural-design",
     description: "Full architectural design services spanning interior and exterior spaces, from concept through construction documentation.",
-    deliverables: ["Architectural design", "Interior design", "Urban planning", "Smart Topography Survey"],
+    deliverables: ["Residential and commercial design", "Interior design", "Urban planning", "Smart Topography Survey"],
     media: "/services/architectural-design/hero.jpg",
     mediaType: "image",
   },
