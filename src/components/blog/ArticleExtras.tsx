@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/ui/Link";
+import Reveal from "@/components/ui/Reveal";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localeHref, localizeDigits, type Locale } from "@/i18n/config";
 import { getBlogArticle, getBlogEntries } from "@/lib/blog-store";
@@ -38,8 +39,10 @@ function ArticleCards({ articles, lang }: { articles: SiteArticle[]; lang: Local
 }
 
 /**
- * The three newest articles, on the home, service and country pages, so every new post is linked from
- * pages Google already crawls (1 Dec 2026: none of six recent posts was indexed).
+ * The three newest articles, on the home and country pages, so every new post is linked from pages
+ * Google already crawls (1 Dec 2026: none of six recent posts was indexed). Taken off the service pages
+ * on 9 Dec 2026 (owner choice). Styled like the other home sections: centred eyebrow and two-line
+ * heading, sharp-cornered pictures, a rule above each card's date, and the site's pill button.
  */
 export async function LatestArticles({ lang = "en" }: { lang?: Locale }) {
   const copy = getDictionary(lang).legacyArticle;
@@ -47,16 +50,48 @@ export async function LatestArticles({ lang = "en" }: { lang?: Locale }) {
     .filter((entry) => lang !== "ar" || entry.titleAr !== undefined)
     .sort((a, b) => b.published.localeCompare(a.published))
     .slice(0, 3);
-  const articles = (await Promise.all(picks.map((entry) => getBlogArticle(entry.path, lang)))).filter((item): item is SiteArticle => item !== null);
+  const articles = (await Promise.all(picks.map(async (entry) => ({ entry, article: await getBlogArticle(entry.path, lang) }))))
+    .filter((item): item is { entry: (typeof picks)[number]; article: SiteArticle } => item.article !== null);
   if (articles.length === 0) return null;
+  const date = new Intl.DateTimeFormat(lang === "ar" ? "ar" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <section aria-labelledby="latest-articles-heading" className="container-page py-16 md:py-28">
-      <div className="mb-6 flex items-end justify-between gap-4">
-        <h2 id="latest-articles-heading" className="text-[1.75rem] font-medium tracking-[-.025em] rtl:tracking-normal">{copy.latestArticles}</h2>
-        <Link href={localeHref(lang, "/blog")} className="text-sm underline underline-offset-4 hover:text-accent">{copy.allArticles}</Link>
+    <section aria-labelledby="latest-articles-heading" className="container-page section-py">
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <p className="eyebrow text-muted">{copy.latestEyebrow}</p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 id="latest-articles-heading" className="section-heading mx-auto mt-6">
+            <span className="block">{copy.latestArticles}</span>{" "}
+            <span className="block text-accent">{copy.latestAccent}</span>
+          </h2>
+        </Reveal>
       </div>
-      <ArticleCards articles={articles} lang={lang} />
+      <ul className="mx-auto mt-14 grid max-w-7xl gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+        {articles.map(({ entry, article }, index) => {
+          const image = thumbnail(article, lang);
+          return (
+            <li key={article.path}>
+              <Reveal delay={(index % 3) * 0.05} className="h-full">
+                <Link href={localeHref(lang, article.path)} className="group block h-full">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-line">
+                    {image && <Image src={image.src} alt={image.alt} fill quality={85} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  </div>
+                  <div className="mt-6 border-t border-line pt-5">
+                    <time dateTime={entry.published.slice(0, 10)} className="eyebrow text-muted">{localizeDigits(date.format(new Date(entry.published)), lang)}</time>
+                    <h3 className="mt-3 text-xl leading-snug tracking-tight transition-colors group-hover:text-accent rtl:tracking-normal">{localizeDigits(article.title, lang)}</h3>
+                    <p className="section-body mt-2 line-clamp-2 text-sm">{localizeDigits(article.description, lang)}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ul>
+      <Reveal className="mt-14 flex justify-center">
+        <Link href={localeHref(lang, "/blog")} className="button-pill text-ink">{copy.allArticles}</Link>
+      </Reveal>
     </section>
   );
 }

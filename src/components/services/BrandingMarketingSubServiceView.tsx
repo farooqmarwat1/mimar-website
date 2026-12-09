@@ -21,7 +21,6 @@ import {
   type BrandingMarketingSubService,
 } from "@/lib/branding-marketing-sub-services";
 import { buildMetadata, jsonLdScript } from "@/lib/seo";
-import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 export function brandingMarketingStaticParams(parent: BrandingMarketingParent) {
   return Object.keys(brandingMarketingSubServices[parent]).map((slug) => ({ slug }));
@@ -116,7 +115,6 @@ export default function BrandingMarketingSubServiceView({ service: baseService, 
 
       <ConsultationCta lang={lang} heading={service.cta.heading} body={service.cta.body} bordered />
 
-      <LatestArticles lang={lang} />
 
       <BackToService lang={lang} parentSlug={service.parent} />
     </article>

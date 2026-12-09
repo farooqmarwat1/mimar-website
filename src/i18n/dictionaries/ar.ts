@@ -158,6 +158,8 @@ const ar: Dictionary = {
     inThisArticle: "في هذا المقال",
     keepReading: "اقرأ أيضاً",
     latestArticles: "أحدث المقالات",
+    latestEyebrow: "/ من المدونة",
+    latestAccent: "ملاحظات من الاستوديو.",
     allArticles: "كل المقالات",
     sidebarTitle: "هل تحتاج إلى رندر لمشروعك؟",
     sidebarBody: "نرد خلال يوم عمل واحد.",

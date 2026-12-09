@@ -28,7 +28,6 @@ import {
   threeDVisualizationSubServices,
   type ThreeDVisualizationSubService,
 } from "@/lib/three-d-visualization-sub-services";
-import { LatestArticles } from "@/components/blog/ArticleExtras";
 
 export function threeDVisualizationSubServiceMetadata(slug: string, lang: Locale = "en"): Metadata {
   const base = threeDVisualizationSubServices[slug];
@@ -142,7 +141,6 @@ export default function ThreeDVisualizationSubServiceView({ service: baseService
         bordered={false}
       />
 
-      <LatestArticles lang={lang} />
 
       <BackToService lang={lang} parentSlug={threeDVisualizationSlug} />
     </article>

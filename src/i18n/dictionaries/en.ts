@@ -169,6 +169,8 @@ const en = {
     inThisArticle: "In this article",
     keepReading: "Keep reading",
     latestArticles: "Latest articles",
+    latestEyebrow: "/ From the blog",
+    latestAccent: "Notes from the studio.",
     allArticles: "All articles",
     sidebarTitle: "Need renders for your project?",
     sidebarBody: "We reply within one working day.",
