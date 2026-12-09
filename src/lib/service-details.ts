@@ -5,7 +5,7 @@ import { threeDVisualizationSubServicePath } from "./three-d-visualization-sub-s
 export type ServiceDetail = {
   slug: string;
   title: string;
-  /** Optional H1 when it should say more than `title` (set only by the Arabic overlay; English H1s stay the title). */
+  /** Optional H1 when it should say more than `title` (the Arabic overlay sets it for every service; in English only Architectural Design does). */
   heading?: string;
   eyebrow: string;
   intro: string;
@@ -77,11 +77,11 @@ const hmrTours = [
 
 export const serviceDetails: Record<string, ServiceDetail> = {
   "architectural-design": {
-    slug: "architectural-design", title: "Architectural Design", eyebrow: "Service 01 / 05",
-    intro: "A building is a sequence of decisions before it is a structure. We carry each one from first sketch to a set a contractor can build from.",
+    slug: "architectural-design", title: "Architectural Design", heading: "Architectural Design Services", eyebrow: "Service 01 / 05",
+    intro: "Mimar Studios provides architectural design services for buildings, interiors and master plans, from the first sketch to construction documents a contractor can build from.",
     hero: "/services/architectural-design/hero.jpg",
     includedImage: "/services/architectural-design/architectural-design.jpg",
-    outputs: ["Architectural design", "Interior design", "Urban planning", "Smart Topography Survey"],
+    outputs: ["Residential and commercial design", "Interior design", "Urban planning", "Smart Topography Survey"],
     outputImages: ["/services/architectural-design/architectural-design.jpg", "/services/architectural-design/interior-design.png", "/services/architectural-design/urban-planning.jpg", "/services/architectural-design/smart-topography.png"],
     outputLinks: [
       architecturalSubServicePath("architectural-design-services"),
@@ -92,10 +92,21 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     processImage: "/services/architectural-design/process.png",
     showFacts: false,
     facts: [["7+ years practising", "Studio"], ["120+ B2B clients", "Track record"], ["Residential to civic scale", "Typologies"], ["Concept to CD set", "Scope"]],
-    process: [["Discovery", "Site conditions, client requirements, project objectives and constraints are established."], ["Design", "Spatial concepts, planning strategies and design solutions are developed and refined."], ["Development", "Plans, models, materials, site information and technical elements are coordinated."], ["Documentation", "Detailed drawings, models and project information are prepared for implementation and approval."]],
-    included: ["Interior layouts", "Facade Design", "Landscape design", "Material specification", "Coordination drawings"],
-    projects: ["nana-222", "amer-al-ghurair", "dha-multan-highrise"],
-    faqs: [["Do you design both interiors and exteriors?", "Yes. Full architectural design covers interior and exterior spaces as one coordinated package."], ["Can you take a project from concept through to documentation?", "Yes. We carry a design from first concept through to a construction-ready drawing set."], ["Do you work at masterplan scale?", "Yes. We have designed at everything from a single residence to civic-scale masterplans."],],
+    process: [
+      ["Project inception", "We agree the brief, study the site and its constraints, and set the goals for the building."],
+      ["Schematic design", "Layout and mood board first, so the plan and the look are agreed early. Conceptual renders can be prepared with this first draft."],
+      ["Design development", "Once the layout and mood board are approved, renders settle materials and light, and animation, walkthroughs and VR tours can follow."],
+      ["Construction documents", "A drawing set with the details a contractor needs to price and build, with BIM when the project calls for it."],
+    ],
+    included: ["Interior layouts", "Facade design", "Landscape design", "Material specification", "Coordination drawings"],
+    projects: ["nana-222", "dha-multan-highrise", "abuja"],
+    faqs: [
+      ["What do Mimar Studios’ architectural design services include?", "Architectural design services at Mimar Studios take a project from concept to construction documentation: the brief and site study, schematic design, design development and construction documents, with interior layouts, facade and landscape design, material specification and coordination drawings. BIM is also available."],
+      ["What are the stages of architectural design?", "Project inception, schematic design with layout and mood board, design development and construction documents. Full renders and walkthroughs are prepared after the layout and look are agreed, before the construction drawings."],
+      ["Do you design both interiors and exteriors?", "Yes. Full architectural design covers interior and exterior spaces as one coordinated package, and interior design is also available on its own."],
+      ["Do you work at master plan scale?", "Yes. We design from a single residence to civic-scale master plans, with urban planning and a drone topography survey when the site needs them."],
+      ["What do you need to start a design project?", "The site location and any survey or plot details, your brief, the spaces you need and your budget range. If you already have drawings, send them too."],
+    ],
     next: "3d-visualization",
   },
   "3d-visualization": {

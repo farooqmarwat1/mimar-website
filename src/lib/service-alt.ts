@@ -22,7 +22,7 @@ const serviceKeyword: Record<string, Keyword> = {
   "smart-home": { en: "virtual smart home experience", ar: "تجربة المنزل الذكي الافتراضي" },
   branding: { en: "real estate branding services", ar: "خدمات الهوية التجارية للعقارات" },
   marketing: { en: "real estate marketing services", ar: "خدمات التسويق العقاري" },
-  "architectural-design-services": { en: "architectural design services", ar: "خدمات التصميم المعماري" },
+  "architectural-design-services": { en: "residential and commercial architectural design", ar: "خدمات التصميم المعماري للمشاريع السكنية والتجارية" },
   "interior-design-services": { en: "interior design services", ar: "خدمات التصميم الداخلي" },
   "urban-planning": { en: "urban planning and master planning", ar: "التخطيط العمراني والمخططات العامة" },
   "smart-topography-survey": { en: "topography survey and terrain mapping", ar: "المسح الطبوغرافي ورسم خرائط التضاريس" },
