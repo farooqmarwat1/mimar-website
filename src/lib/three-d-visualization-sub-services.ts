@@ -46,8 +46,10 @@ export type ThreeDVisualizationSubService = {
 export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationSubService> = {
   "3d-views": {
     slug: "3d-views",
-    seoTitle: "Explore our Virtual Walk through Services",
-    seoDescription: "Experience your property like never before with our Virtual Walkthrough Services. Engage potential buyers and clients.",
+    // New title and description, 10 Dec 2026 (owner request): the old WordPress ones spoke of virtual walkthroughs, but the page is
+    // the interior and exterior renders page, and the core page's tile now has that name (SEO_MIGRATION.md point 59).
+    seoTitle: "3D Interior & Exterior Rendering Services | Mimar Studios",
+    seoDescription: "Photorealistic 3D interior and exterior renders by Mimar Studios, by day, at dusk and at night, for brochures, websites, listings and design reviews.",
     title: "3D Views",
     tagline: "Explore our immersive Virtual Walkthrough experiences",
     hero: "/services/3d-rendering/exterior.webp",
@@ -114,7 +116,8 @@ export const threeDVisualizationSubServices: Record<string, ThreeDVisualizationS
   },
   cinematics: {
     slug: "cinematics",
-    seoTitle: "Cinematics - mimAR",
+    // New title, 10 Dec 2026 (owner request); the old one was "Cinematics - mimAR" (SEO_MIGRATION.md point 59).
+    seoTitle: "Cinematic 3D Walkthroughs & Animation | Mimar Studios",
     seoDescription: "Enhance listings with cinematic videos: realistic 3D exterior and interior cinematics, plus VFX and CGI, for your architectural projects.",
     title: "Cinematics",
     tagline: "Enhance listings with cinematic interior-exterior videos",
