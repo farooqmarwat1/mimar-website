@@ -20,6 +20,7 @@ import { ConsultationCta } from "@/components/services/shared";
 import { LinkedAnswer, MoreProjects, OneStudio, SectionHeading, Sectors, sectionPad, sectionPadBottom, sectionPadTop } from "@/components/services/ArchitecturalDesignSections";
 import { architecturalDesignCopy } from "@/content/pages/architectural-design";
 import { threeDVisualizationCopy } from "@/content/pages/3d-visualization";
+import { interactiveServicesCopy } from "@/content/pages/interactive-services";
 
 /**
  * Shared layout for /services/{slug} and /services/interactive-services/{slug},
@@ -59,12 +60,14 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
       .filter((project) => project !== undefined),
     lang,
   );
-  // Architectural Design (content plan v3, 1 Dec) and 3D Visualization (content plan v3, 10 Dec) carry the same extra
-  // sections, in the same order and design (`rich`): the core service pages are meant to look alike. Every other
-  // service renders as before.
+  // Architectural Design (content plan v3, 1 Dec), 3D Visualization (content plan v3, 10 Dec) and Interactive Services
+  // (content plan v2, 10 Dec) carry the same extra sections, in the same order and design (`rich`): the core service
+  // pages are meant to look alike. Every other service renders as before.
   const arch = englishDetail.slug === "architectural-design" ? architecturalDesignCopy[lang] : null;
   const viz = englishDetail.slug === "3d-visualization" ? threeDVisualizationCopy[lang] : null;
-  const rich = arch ?? viz;
+  const ix = englishDetail.slug === interactiveServicesSlug ? interactiveServicesCopy[lang] : null;
+  const rich = arch ?? viz ?? ix;
+  const tourCards = rich?.projects.tours ?? [];
   const StepHeading = rich ? "h3" : "h2";
   const nextEnglish = serviceDetails[detail.next];
   const nextService = nextEnglish ? localizeServiceDetail(nextEnglish, lang) : undefined;
@@ -106,14 +109,29 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
           <Reveal delay={0.1}>
             <p className="mt-10 max-w-xl text-lg leading-snug text-paper/90 md:text-xl">{detail.intro}</p>
           </Reveal>
+          {/* Interactive sub-pages link up to the core page with the words it targets, like the 3D and architectural sub-pages (10 Dec 2026). */}
+          {parent && (
+            <Reveal delay={0.12}>
+              <p className="mt-4 max-w-xl text-sm text-paper/75">
+                {pick(lang, "Part of our ", "جزء من ")}
+                <Link href={localeHref(lang, servicePath(parent.slug))} className="underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent">{pick(lang, "interactive 3D services", "الخدمات التفاعلية للعقارات")}</Link>
+                {pick(lang, ".", " لدينا.")}
+              </p>
+            </Reveal>
+          )}
           <Reveal delay={0.15}><Link href={localeHref(lang, "/contact")} data-quote="service-hero" className="button-pill mt-10 text-paper">{dict.common.requestQuote}</Link></Reveal>
         </div>
       </section>
 
       {subServiceCards.length > 0 ? (
-        // Same tile grid as the "Outputs" section, but each tile links to its sub-service.
-        <section className="container-page pb-16 pt-16 md:pb-28 md:pt-28" aria-labelledby="sub-services-heading">
-          <div className="mb-8 flex flex-col gap-2 sm:mb-10 sm:flex-row sm:items-center sm:justify-between"><h2 id="sub-services-heading" className="eyebrow text-muted">{`/ ${dict.nav.services}`}</h2><p className="eyebrow text-accent">{detail.title}</p></div>
+        // Same tile grid as the "Outputs" section, but each tile links to its sub-service. On a rich page the tiles
+        // show the picture and title only, under the section heading, like the other core pages.
+        <section className={`container-page ${rich ? sectionPad : "pb-16 pt-16 md:pb-28 md:pt-28"}`} aria-labelledby="sub-services-heading">
+          {rich ? (
+            <SectionHeading id="sub-services-heading" eyebrow={rich.tiles.eyebrow} heading={rich.tiles.heading}><p>{rich.tiles.body}</p></SectionHeading>
+          ) : (
+            <div className="mb-8 flex flex-col gap-2 sm:mb-10 sm:flex-row sm:items-center sm:justify-between"><h2 id="sub-services-heading" className="eyebrow text-muted">{`/ ${dict.nav.services}`}</h2><p className="eyebrow text-accent">{detail.title}</p></div>
+          )}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {subServiceCards.map((card, index) => (
               <Reveal key={card.slug} delay={index * 0.05}>
@@ -124,7 +142,7 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
                       <span>{card.title}</span>
                       <span aria-hidden="true" className={`text-accent transition-transform ${arrowMove}`}>{arrow}</span>
                     </h3>
-                    <p className="mt-2 hidden max-w-xs text-xs leading-snug text-paper/75 md:block">{card.description}</p>
+                    {!rich && <p className="mt-2 hidden max-w-xs text-xs leading-snug text-paper/75 md:block">{card.description}</p>}
                   </div>
                 </Link>
               </Reveal>
@@ -304,7 +322,22 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
         ) : (
           <Reveal><p className="eyebrow mb-10 text-muted">{`/ ${dict.common.provenOn}`}</p></Reveal>
         )}
-        <div className={`grid gap-8 ${recentProjects.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        {tourCards.length > 0 ? (
+          <div className="grid gap-8 md:grid-cols-3">
+            {tourCards.map((tour, index) => (
+              <Reveal key={tour.href} delay={(index % 3) * 0.06}>
+                {/* Plain <a>: most tours are static Pano2VR exports, not Next.js routes. */}
+                <a href={withTrailingSlash(tour.page ? localeHref(lang, tour.href) : tour.href)} className="group block">
+                  <div className="relative aspect-video overflow-hidden bg-ink/5"><Image src={tour.image} alt={pick(lang, `${tour.name} 360° virtual tour by Mimar Studios`, `جولة افتراضية 360° - ${tour.name} - استوديوهات معمار`)} fill unoptimized sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" /></div>
+                  <div className="mt-4">
+                    <h3 className="flex items-end justify-between gap-3 text-base"><span>{localizeDigits(tour.name, lang)}</span><span aria-hidden="true" className={`text-accent transition-transform ${arrowMove}`}>{arrow}</span></h3>
+                    <p className="eyebrow mt-1 text-muted">{localizeDigits(tour.caption, lang)}</p>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        ) : <div className={`grid gap-8 ${recentProjects.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {recentProjects.map((project, index) => (
             <Reveal key={project.slug} delay={(index % 3) * 0.06}>
               <Link href={localeHref(lang, `/projects/${project.slug}`)} className="group block">
@@ -322,13 +355,13 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
               </Link>
             </Reveal>
           ))}
-        </div>
+        </div>}
         {rich && rich.projects.more.length > 0 && <MoreProjects lang={lang} groups={rich.projects.more} />}
       </section>}
 
-      {/* Core service page -> region pages (Deliverable 5); only on 3D Visualization. */}
+      {/* Core service page -> region pages (Deliverable 5). Interactive Services uses the Architectural Design block. */}
       {englishDetail.slug === "3d-visualization" && <RegionLinks lang={lang} tight />}
-      {arch && <RegionLinks lang={lang} heading={arch.regions?.heading} short tight order={["/3d-visualization-services-pakistan", "/3d-visualization-services-uae", "/3d-visualization-services-saudi-arabia", "/3d-visualization-usa", "/3d-visualization-middle-east"]} />}
+      {(arch ?? ix) && <RegionLinks lang={lang} heading={(arch ?? ix)?.regions?.heading} short tight order={["/3d-visualization-services-pakistan", "/3d-visualization-services-uae", "/3d-visualization-services-saudi-arabia", "/3d-visualization-usa", "/3d-visualization-middle-east"]} />}
 
       <section className={`container-page ${rich ? sectionPad : "py-16 md:py-28"}`}>
         <Reveal><p className="eyebrow mb-10 text-muted">{`/ ${dict.common.questions}`}</p></Reveal>
