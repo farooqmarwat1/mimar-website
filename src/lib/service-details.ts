@@ -144,8 +144,11 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     next: "interactive-services",
   },
   "interactive-services": {
-    slug: "interactive-services", title: "Interactive Services", eyebrow: "Service 03 / 05",
-    intro: "Experience the future of real estate and architecture with our interactive services. Utilizing cutting-edge AR and VR technologies, we bring your projects to life and help captivate potential buyers and set you apart from the competition.",
+    // Content plan v2 (10 Dec 2026): same sections and design as Architectural Design and 3D Visualization; the
+    // section headings, "Who it is for", the live tour cards and the call to action are in
+    // src/content/pages/interactive-services.ts.
+    slug: "interactive-services", title: "Interactive Services", heading: "Interactive 3D Services", eyebrow: "Service 03 / 05",
+    intro: "Mimar Studios builds interactive 3D services for real estate: 360 virtual tours, VR walkthroughs and property explorers that let buyers move through a home before it is built.",
     hero: "/services/approved/vr-experiences.webp",
     includedImage: "/services/section-media/vr-included.webp",
     outputs: ["VR 360 Tours", "Web Tours", "Dual Screen Navigator", "Interactive Prints", "Property Explorer", "Virtual Smart Home"],
@@ -154,18 +157,20 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     showFacts: false,
     processImage: "/services/approved/dual-screen.webp",
     process: [
-      ["Concept and Planning", "We start by understanding the interactive idea and its purpose, and then we plan the next steps. We also get to know the audience and what they need, making sure our service meets their expectations."],
-      ["Design and Development", "Next, we focus on designing and building the project, making it look good and work well. This stage covers the look (UI), how it feels to use (UX), how it works, and its technical setup."],
-      ["Testing and Deployment", "We test everything to make sure it's high-quality, easy to use, and enjoyable. Based on feedback from users, we make any changes needed to enhance their experience."],
-      ["Maintenance and Updates", "We keep the project running smoothly, fixing any problems and adding new content or features as needed. Regular updates help keep the service engaging and working well over time."],
+      ["Brief and drawings", "You send floor plans, elevations or CAD files, the finishes and any renders you have, and tell us where buyers will see it: online, in the sales gallery, or both. We agree the rooms, views and features."],
+      ["3D model and panoramas", "We build the 3D model, or start from the one made for your renders, and produce the 360° panoramas or the real-time scene."],
+      ["Interaction and review", "Navigation, hotspots, floor plans, finish changes and unit details are added. You test a working version and mark any changes."],
+      ["Launch and handover", "Web tours are hosted and embedded on your website. Headset and screen builds are installed in the sales gallery and your team is shown how to run them. Content can be updated after launch."],
     ],
-    included: ["Metaverse Development", "Virtual Orientation", "Dual Screen Nav", "Virtual Reality", "Augmented Reality"],
-    includedLabel: "Project types",
-    projects: ["hmr", "karma-trinity", "the-garden-residences"],
+    included: ["360° panoramas", "Hotspots and info cards", "Interactive floor plans", "Finish and material changes", "Hosting and website embed", "Sales-gallery setup"],
+    // The page shows the studio's live tours instead (src/content/pages/interactive-services.ts).
+    projects: [],
     faqs: [
-      ["What’s the difference between AR and VR?", "The simplest difference is that AR enhances reality, while VR creates a virtual world. Augmented reality (AR) allows users to see and interact with virtual elements in their physical surroundings. Whereas, virtual reality (VR) creates a completely immersive environment."],
-      ["What is a web tour?", "A web tour is a digital environment that lets the users explore and navigate through a website or web-based application and interact with the visual elements like table chairs etc. Web tours are designed to showcase key features & highlight important information about a project."],
-      ["Are immersive services compatible with mobile devices?", "Yes, all of the immersive services that we offer at mimAR Studios are compatible with mobile devices. Our VR tours, web tours, augmented reality experiences and other interactive services can be accessed through VR headsets, mobile apps on smartphones and web browsers."],
+      ["What do Mimar Studios’ interactive services include?", "Our interactive 3D services for real estate cover VR 360 tours, web tours that open in a browser, a dual screen navigator for sales galleries, interactive prints with augmented reality, a property explorer for choosing units, and a virtual smart home. Each is built from the project’s 3D model."],
+      ["What is the difference between AR and VR?", "Augmented reality (AR) adds 3D content to what you already see: point a phone at one of our interactive prints and the building appears on the page. Virtual reality (VR) replaces what you see: with a headset, virtual reality real estate tours put the buyer inside the apartment at full scale."],
+      ["Do your interactive services work on phones?", "Yes. Web tours and the property explorer open in the browser of a phone, tablet or computer with nothing to install, and interactive prints open with a phone. VR tours run on headsets."],
+      ["What do you need to start?", "Floor plans and elevations or CAD files, the finishes, any renders you already have, and where the experience will be used: online, in a sales gallery, or both."],
+      ["How much do interactive 3D services cost?", "The price depends on the number of units and rooms, the features (hotspots, finish changes, live availability) and whether screens or headsets are needed. Send your drawings and tell us how buyers will use it, and we will reply with a quote."],
     ],
     next: "branding",
   },
