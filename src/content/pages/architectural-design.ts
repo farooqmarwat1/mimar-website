@@ -19,8 +19,12 @@ export type Segment = string | { text: string; href: string };
 
 type Heading = readonly [string, string];
 
-export type ArchitecturalDesignCopy = {
-  /** Heading block over the four service tiles. */
+/**
+ * The extra sections of a rewritten core service page (Architectural Design, then 3D Visualization,
+ * 10 Dec 2026). Both pages show the same sections in the same order and design.
+ */
+export type CoreServiceCopy = {
+  /** Heading block over the service tiles. */
   tiles: { eyebrow: string; heading: Heading; body: string };
   process: { eyebrow: string; heading: Heading; moreLinkText: string; moreLinkHref: string };
   oneStudio: { eyebrow: string; heading: Heading; body: Segment[]; /** The order of work, left to right; a step with a href is a service page. */ steps: { label: string; href?: string }[] };
@@ -33,11 +37,14 @@ export type ArchitecturalDesignCopy = {
     /** The other design projects, shown as cards: the kind of work and the project slugs. */
     more: { label: string; slugs: string[] }[];
   };
-  regions: { heading: string };
+  /** A heading for the country links; without it the default 3D Visualization block is used. */
+  regions?: { heading: string };
   cta: { heading: Heading; body: string };
   /** Words in the FAQ answers that link to a page, per question index. First match only. */
   faqLinks: Record<number, { text: string; href: string }[]>;
 };
+
+export type ArchitecturalDesignCopy = CoreServiceCopy;
 
 const stagesArticle = "/blog/architecture/stages-of-architectural-design";
 

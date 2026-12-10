@@ -13,7 +13,7 @@ import DriveVideo from "@/components/ui/DriveVideo";
 import MediaSlider from "@/components/ui/MediaSlider";
 import RegionLinks from "@/components/regions/RegionLinks";
 import Reveal from "@/components/ui/Reveal";
-import { isRtl, localeHref, type Locale } from "@/i18n/config";
+import { isRtl, localeHref, pick, type Locale } from "@/i18n/config";
 import { localizeThreeDSubService } from "@/lib/ar/localized-sub-services";
 import { getServiceUi } from "@/lib/ar/service-ui";
 import { serviceImageAlt } from "@/lib/service-alt";
@@ -84,6 +84,16 @@ export default function ThreeDVisualizationSubServiceView({ service: baseService
                       <p className={index === 0 ? leadClass(lang, { gap: false }) : "section-body mt-6 text-lg"}>{paragraph}</p>
                     </Reveal>
                   ))}
+                  {/* Link up to the core page with the words it targets, as on the architectural sub-pages (10 Dec 2026). */}
+                  {sectionIndex === 0 && (
+                    <Reveal delay={0.15}>
+                      <p className="section-body mt-6 text-sm">
+                        {pick(lang, "Part of our ", "جزء من ")}
+                        <Link href={localeHref(lang, `/services/${threeDVisualizationSlug}`)} className="underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent">{pick(lang, "3D visualization services", "خدمات التصور ثلاثي الأبعاد")}</Link>
+                        {pick(lang, ".", " لدينا.")}
+                      </p>
+                    </Reveal>
+                  )}
                 </div>
               </div>
             </div>

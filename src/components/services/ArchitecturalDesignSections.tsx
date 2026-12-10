@@ -76,9 +76,11 @@ export function LinkedAnswer({ lang, text, links }: { lang: Locale; text: string
   for (const link of links) {
     parts = parts.flatMap((part): Segment[] => {
       if (typeof part !== "string") return [part];
-      const at = part.indexOf(link.text);
+      // The Arabic answers arrive with Arabic digits, so the phrase is looked for in both forms.
+      const phrase = part.includes(link.text) ? link.text : localizeDigits(link.text, lang);
+      const at = part.indexOf(phrase);
       if (at < 0) return [part];
-      return [part.slice(0, at), { text: link.text, href: link.href }, part.slice(at + link.text.length)];
+      return [part.slice(0, at), { text: phrase, href: link.href }, part.slice(at + phrase.length)];
     });
   }
   return <Segments lang={lang} parts={parts} />;
@@ -126,7 +128,7 @@ export function OneStudio({
   );
 }
 
-/** "Who we design for": residential, commercial and master plans, one ruled row each. */
+/** "Who we design for" (or "Who it is for"): one ruled row per sector or client. */
 export function Sectors({ lang, eyebrow, heading, items }: { lang: Locale; eyebrow: string; heading: readonly [string, string]; items: [string, string][] }) {
   return (
     <section className={`container-page ${sectionPad}`} aria-labelledby="sectors-heading">

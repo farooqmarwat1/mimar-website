@@ -19,6 +19,7 @@ import RegionLinks from "@/components/regions/RegionLinks";
 import { ConsultationCta } from "@/components/services/shared";
 import { LinkedAnswer, MoreProjects, OneStudio, SectionHeading, Sectors, sectionPad, sectionPadBottom, sectionPadTop } from "@/components/services/ArchitecturalDesignSections";
 import { architecturalDesignCopy } from "@/content/pages/architectural-design";
+import { threeDVisualizationCopy } from "@/content/pages/3d-visualization";
 
 /**
  * Shared layout for /services/{slug} and /services/interactive-services/{slug},
@@ -58,9 +59,13 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
       .filter((project) => project !== undefined),
     lang,
   );
-  // Architectural Design carries extra sections (content plan v3); every other service renders as before.
+  // Architectural Design (content plan v3, 1 Dec) and 3D Visualization (content plan v3, 10 Dec) carry the same extra
+  // sections, in the same order and design (`rich`): the core service pages are meant to look alike. Every other
+  // service renders as before.
   const arch = englishDetail.slug === "architectural-design" ? architecturalDesignCopy[lang] : null;
-  const StepHeading = arch ? "h3" : "h2";
+  const viz = englishDetail.slug === "3d-visualization" ? threeDVisualizationCopy[lang] : null;
+  const rich = arch ?? viz;
+  const StepHeading = rich ? "h3" : "h2";
   const nextEnglish = serviceDetails[detail.next];
   const nextService = nextEnglish ? localizeServiceDetail(nextEnglish, lang) : undefined;
 
@@ -127,9 +132,9 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
           </div>
         </section>
       ) : (
-        <section className={`container-page ${arch ? sectionPad : `pt-16 md:pt-28 ${detail.featuredMedia ? "pb-8 md:pb-12" : "pb-16 md:pb-28"}`}`}>
-          {arch ? (
-            <SectionHeading id="what-we-design-heading" eyebrow={arch.tiles.eyebrow} heading={arch.tiles.heading}><p>{arch.tiles.body}</p></SectionHeading>
+        <section className={`container-page ${rich ? sectionPad : `pt-16 md:pt-28 ${detail.featuredMedia ? "pb-8 md:pb-12" : "pb-16 md:pb-28"}`}`}>
+          {rich ? (
+            <SectionHeading id="what-we-design-heading" eyebrow={rich.tiles.eyebrow} heading={rich.tiles.heading}><p>{rich.tiles.body}</p></SectionHeading>
           ) : (
             <div className="mb-8 flex flex-col gap-2 sm:mb-10 sm:flex-row sm:items-center sm:justify-between"><p className="eyebrow text-muted">/ {detail.featuredMedia ? dict.common.featuredMedia : dict.common.outputs}</p><p className="eyebrow text-accent">{detail.title}</p></div>
           )}
@@ -215,15 +220,16 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
         ))}
       </section>}
 
-      {arch && (
+      {rich && (
         <section className={`container-page ${sectionPadTop}`} aria-labelledby="process-heading">
-          <SectionHeading id="process-heading" eyebrow={arch.process.eyebrow} heading={arch.process.heading} />
+          <SectionHeading id="process-heading" eyebrow={rich.process.eyebrow} heading={rich.process.heading} />
         </section>
       )}
 
-      <section className={`container-page grid gap-10 md:gap-12 ${arch ? `pt-0 ${sectionPadBottom}` : `pb-16 md:pb-28 ${detail.featuredMedia ? "pt-8 md:pt-12" : "pt-16 md:pt-28"}`} ${detail.showProcessImage === false ? "" : "md:grid-cols-2"}`}>
-        {detail.showProcessImage !== false && <Reveal className={arch ? "md:h-full" : undefined}>
-          <div className={`relative aspect-[1.1] overflow-hidden bg-ink/5 ${arch ? "md:aspect-auto md:h-full md:min-h-[22rem]" : ""}`}><Image src={detail.processImage ?? detail.outputImages[1]} alt={serviceImageAlt(detail.slug, pick(lang, `${detail.title} process`, `عملية ${detail.title}`), lang)} fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className={arch ? "object-cover md:object-contain" : "object-cover"} /></div>
+      {/* On wide screens the process picture is as tall as the steps. Architectural Design shows a square drawing on white, so it is contained; a photo (3D Visualization) fills the box. */}
+      <section className={`container-page grid gap-10 md:gap-12 ${rich ? `pt-0 ${sectionPadBottom}` : `pb-16 md:pb-28 ${detail.featuredMedia ? "pt-8 md:pt-12" : "pt-16 md:pt-28"}`} ${detail.showProcessImage === false ? "" : "md:grid-cols-2"}`}>
+        {detail.showProcessImage !== false && <Reveal className={rich ? "md:h-full" : undefined}>
+          <div className={`relative aspect-[1.1] overflow-hidden bg-ink/5 ${rich ? "md:aspect-auto md:h-full md:min-h-[22rem]" : ""}`}><Image src={detail.processImage ?? detail.outputImages[1]} alt={serviceImageAlt(detail.slug, pick(lang, `${detail.title} process`, `عملية ${detail.title}`), lang)} fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className={arch ? "object-cover md:object-contain" : "object-cover"} /></div>
         </Reveal>}
         <div>
           {detail.process.map(([step, description], index) => (
@@ -234,24 +240,24 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
               </div>
             </Reveal>
           ))}
-          {arch && (
+          {rich && (
             <Reveal>
               <p className="border-t border-line pt-7 text-sm">
-                <Link href={localeHref(lang, arch.process.moreLinkHref)} className="underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent">{arch.process.moreLinkText}</Link>
+                <Link href={localeHref(lang, rich.process.moreLinkHref)} className="underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent">{rich.process.moreLinkText}</Link>
               </p>
             </Reveal>
           )}
         </div>
       </section>
 
-      {arch && (
+      {rich && (
         <>
-          <OneStudio lang={lang} eyebrow={arch.oneStudio.eyebrow} heading={arch.oneStudio.heading} body={arch.oneStudio.body} steps={arch.oneStudio.steps} />
-          <Sectors lang={lang} eyebrow={arch.sectors.eyebrow} heading={arch.sectors.heading} items={arch.sectors.items} />
+          <OneStudio lang={lang} eyebrow={rich.oneStudio.eyebrow} heading={rich.oneStudio.heading} body={rich.oneStudio.body} steps={rich.oneStudio.steps} />
+          <Sectors lang={lang} eyebrow={rich.sectors.eyebrow} heading={rich.sectors.heading} items={rich.sectors.items} />
         </>
       )}
 
-      <section className={`relative overflow-hidden bg-ink ${arch ? "py-12" : "py-16"} text-paper md:py-20`}>
+      <section className={`relative overflow-hidden bg-ink ${rich ? "py-12" : "py-16"} text-paper md:py-20`}>
         <Image src={detail.includedImage} alt={serviceImageAlt(detail.slug, pick(lang, `${detail.title} deliverables`, `مخرجات ${detail.title}`), lang)} fill unoptimized sizes="100vw" className="object-cover opacity-25" />
         <div className="container-page relative">
           <p className="eyebrow mb-10 text-paper/55">/ {detail.includedLabel ?? dict.common.alsoIncluded}</p>
@@ -292,22 +298,22 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
         </section>
       ) : null}
 
-      {detail.showProjects !== false && <section className={`container-page ${arch ? sectionPad : "py-16 md:py-28"}`}>
-        {arch ? (
-          <SectionHeading id="projects-heading" eyebrow={arch.projects.eyebrow} heading={arch.projects.heading} />
+      {detail.showProjects !== false && <section className={`container-page ${rich ? sectionPad : "py-16 md:py-28"}`}>
+        {rich ? (
+          <SectionHeading id="projects-heading" eyebrow={rich.projects.eyebrow} heading={rich.projects.heading} />
         ) : (
           <Reveal><p className="eyebrow mb-10 text-muted">{`/ ${dict.common.provenOn}`}</p></Reveal>
         )}
         <div className={`grid gap-8 ${recentProjects.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {recentProjects.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 0.06}>
+            <Reveal key={project.slug} delay={(index % 3) * 0.06}>
               <Link href={localeHref(lang, `/projects/${project.slug}`)} className="group block">
                 <div className="relative aspect-video overflow-hidden bg-ink/5"><Image src={project.cover} alt={projectCoverAlt(project, lang)} fill quality={85} sizes={`(max-width: 768px) 100vw, ${recentProjects.length >= 3 ? "33vw" : "50vw"}`} className="object-cover transition-transform duration-700 group-hover:scale-[1.025]" /></div>
                 <div className="mt-4">
-                  {arch?.projects.captions[index] ? (
+                  {rich?.projects.captions[index] ? (
                     <>
-                      <h3 className="text-base">{localizeDigits(arch.projects.captions[index][0], lang)}</h3>
-                      <p className="eyebrow mt-1 text-muted">{arch.projects.captions[index][1]}</p>
+                      <h3 className="text-base">{localizeDigits(rich.projects.captions[index][0], lang)}</h3>
+                      <p className="eyebrow mt-1 text-muted">{rich.projects.captions[index][1]}</p>
                     </>
                   ) : (
                     <p>{project.title}</p>
@@ -317,31 +323,31 @@ export default function ServiceDetailView({ detail: englishDetail, lang = "en" }
             </Reveal>
           ))}
         </div>
-        {arch && <MoreProjects lang={lang} groups={arch.projects.more} />}
+        {rich && rich.projects.more.length > 0 && <MoreProjects lang={lang} groups={rich.projects.more} />}
       </section>}
 
       {/* Core service page -> region pages (Deliverable 5); only on 3D Visualization. */}
-      {englishDetail.slug === "3d-visualization" && <RegionLinks lang={lang} />}
-      {arch && <RegionLinks lang={lang} heading={arch.regions.heading} short tight order={["/3d-visualization-services-pakistan", "/3d-visualization-services-uae", "/3d-visualization-services-saudi-arabia", "/3d-visualization-usa", "/3d-visualization-middle-east"]} />}
+      {englishDetail.slug === "3d-visualization" && <RegionLinks lang={lang} tight />}
+      {arch && <RegionLinks lang={lang} heading={arch.regions?.heading} short tight order={["/3d-visualization-services-pakistan", "/3d-visualization-services-uae", "/3d-visualization-services-saudi-arabia", "/3d-visualization-usa", "/3d-visualization-middle-east"]} />}
 
-      <section className={`container-page ${arch ? sectionPad : "py-16 md:py-28"}`}>
+      <section className={`container-page ${rich ? sectionPad : "py-16 md:py-28"}`}>
         <Reveal><p className="eyebrow mb-10 text-muted">{`/ ${dict.common.questions}`}</p></Reveal>
         <div className="ms-auto max-w-4xl border-t border-line">
           {detail.faqs.map(([question, answer], index) => (
             <details key={question} className="group border-b border-line py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-8 text-lg">
-                {arch ? <h3 className="text-lg font-normal">{question}</h3> : <span>{question}</span>}
+                {rich ? <h3 className="text-lg font-normal">{question}</h3> : <span>{question}</span>}
                 <span className="text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="section-body max-w-2xl pt-5">
-                {arch?.faqLinks[index] ? <LinkedAnswer lang={lang} text={answer} links={arch.faqLinks[index]} /> : answer}
+                {rich?.faqLinks[index] ? <LinkedAnswer lang={lang} text={answer} links={rich.faqLinks[index]} /> : answer}
               </p>
             </details>
           ))}
         </div>
       </section>
 
-      {arch && <ConsultationCta lang={lang} heading={arch.cta.heading} body={arch.cta.body} bordered={false} longHeading />}
+      {rich && <ConsultationCta lang={lang} heading={rich.cta.heading} body={rich.cta.body} bordered={false} longHeading />}
 
       {nextService && (
         <Link href={localeHref(lang, servicePath(nextService.slug))} className="group relative block min-h-[16rem] overflow-hidden bg-ink text-paper md:min-h-[20rem]">

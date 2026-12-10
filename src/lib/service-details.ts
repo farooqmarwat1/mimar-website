@@ -110,21 +110,34 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     next: "3d-visualization",
   },
   "3d-visualization": {
-    slug: "3d-visualization", title: "3D Visualization", eyebrow: "Service 02 / 05",
-    intro: "Correct light, honest materials, a camera that behaves like a real lens. Judged, sold and built before it exists.",
+    slug: "3d-visualization", title: "3D Visualization", heading: "3D Visualization Services", eyebrow: "Service 02 / 05",
+    intro: "Mimar Studios provides 3D visualization services: photorealistic interior and exterior renders, aerial views and cinematic walkthrough films, made from your drawings.",
     hero: "/services/3D_rendering.webp",
     includedImage: "/services/section-media/rendering-included.webp",
-    // 3D Views encompasses both interior and exterior still renders.
-    outputs: ["3D Views", "Aerials & Context", "Cinematics & Animations"],
+    // 3D Views (the first tile) covers both interior and exterior still renders.
+    outputs: ["Interior and exterior renders", "Aerials and context", "Cinematics and animations"],
     outputImages: ["/services/3d-rendering/exterior.webp", "/services/3d-rendering/aerial.webp", "/services/3d-visualization/cinematics/hero.webp"],
     outputLinks: [threeDVisualizationSubServicePath("3d-views"), threeDVisualizationSubServicePath("aerials"), threeDVisualizationSubServicePath("cinematics")],
     processImage: "/services/3d-rendering/process.webp",
+    // Switched off and kept: the general manager said turnaround, size, formats and revisions depend
+    // on each client (10 Dec 2026), so no numbers are shown on the page. Do not turn on without asking.
     showFacts: false,
     facts: [["3 to 7 days per view", "Turnaround"], ["Up to 6000 px, 300 dpi", "Output"], ["Unlimited within scope", "Revisions"], ["JPG / TIFF / PNG", "Formats"]],
-    process: [["Inputs", "Drawings, references and a short brief."], ["Greyscale", "Composition and light are approved."], ["Draft", "Full materials and lighting for markup."], ["Final", "Production-ready high-resolution artwork."]],
-    included: ["Interior stills", "Exterior stills", "Aerials", "Day / dusk sets"],
-    projects: ["cafe-interior", "nana-222", "abuja"],
-    faqs: [["What do you need to start?", "Plans, elevations, a material direction and any useful references."], ["How fast can a rush job be done?", "A rush still can often be delivered in two to three working days after inputs are approved."], ["Do you charge per revision?", "Revisions within the agreed visual scope are included."],],
+    process: [
+      ["Brief and drawings", "You send floor plans, elevations or CAD files, the materials you have in mind and any reference images. We agree the views and the deadline."],
+      ["3D model and greyscale views", "We build the 3D model and set up the cameras in grey, so the angles and the light are approved before detail is added."],
+      ["Materials and lighting", "Materials, furniture, landscape and lighting go in, and you mark up a draft image with any changes."],
+      ["Post-production and final files", "We finish the image in post-production and deliver high-resolution files for print and screen."],
+    ],
+    included: ["Interior stills", "Exterior stills", "Aerial views", "Day, dusk and night views"],
+    projects: ["aark-residences", "divine-golf", "divine-residencia", "amer-al-ghurair", "nomi-downtown", "hmr", "lake-city", "faisal-hills", "faisal-town-ii"],
+    faqs: [
+      ["What do Mimar Studios’ 3D visualization services include?", "Our 3D visualization and 3D rendering services cover the full range of architectural visualization: photorealistic interior and exterior renders, aerial and context views, and cinematic walkthrough and fly-through films. VR 360 tours and interactive experiences are part of our interactive services."],
+      ["What do you need to start?", "Floor plans and elevations or CAD files, a material direction and any reference images. Tell us which views you need and when."],
+      ["How long does a 3D render take?", "It depends on the project: the number of views, how detailed each scene is and how quickly comments come back at each stage. We agree the timeline with you when we send the quote, and urgent deadlines can be discussed."],
+      ["Do you charge per revision?", "Revisions within the agreed scope are included, and the scope is set with you in the quote. Comments are collected at the greyscale and draft stages, so most changes are made before the final image."],
+      ["How much do 3D architectural rendering services cost?", "The price depends on the number of views, how detailed each scene is and the deadline. Films and aerials are priced separately. Send your drawings and the views you need and we will reply with a quote."],
+    ],
     // Cinematics is now a real sub-page at /services/3d-visualization/cinematics
     // (src/lib/three-d-visualization-sub-services.ts), matching the old site's
     // nested URL - not a main-chain "next service" any more.
