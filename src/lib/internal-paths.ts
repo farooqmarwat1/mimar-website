@@ -2,11 +2,13 @@ import "server-only";
 import { architecturalSubServicePath, architecturalSubServiceSlugs } from "@/lib/architectural-sub-services";
 import { brandingMarketingSubServicePaths } from "@/lib/branding-marketing-sub-services";
 import { getBlogEntries } from "@/lib/blog-store";
+import { legacyCategories, legacyCategoryPath } from "@/lib/legacy-categories";
 import { blogCategories } from "@/lib/legacy-seo";
 import { legacyServicePages } from "@/lib/legacy-service-pages";
 import { regionList } from "@/lib/regions";
 import { interactiveServicesSlug, interactiveSubServiceSlugs, servicePath } from "@/lib/service-details";
 import { services } from "@/lib/site-config";
+import { tourPaths } from "@/lib/tour-paths";
 import { threeDVisualizationSubServicePath, threeDVisualizationSubServiceSlugs } from "@/lib/three-d-visualization-sub-services";
 import { isTextBlock, type ArticleBlock } from "@/lib/content-blocks";
 
@@ -14,7 +16,7 @@ import { isTextBlock, type ArticleBlock } from "@/lib/content-blocks";
  * Every site-relative page a blog post may link to. Used to reject made-up
  * links (a typo, or an AI draft inventing /services/foo) before a post is saved.
  */
-const FIXED = ["/", "/blog", "/services", "/projects", "/contact", "/booking", "/about-us", "/about-us/studio", "/careers", "/meta", "/expos"];
+const FIXED = ["/", "/blog", "/services", "/projects", "/contact", "/booking", "/about-us", "/about-us/studio", "/careers", "/meta", "/meta/app/edtech", "/expos", "/privacy-policy", "/terms-of-use", "/visualization-proposal"];
 
 export function normalizePath(path: string): string {
   const clean = path.split(/[?#]/)[0].replace(/\/+$/, "");
@@ -33,6 +35,10 @@ function staticPaths(): string[] {
     ...Object.values(legacyServicePages).map((page) => page.path),
     ...regionList.map((region) => region.path),
     ...blogCategories.map((category) => `/blog/${category.slug}`),
+    // The old WordPress category archives kept at their own URLs (/category/vr-real-estate, /category/metaverse).
+    ...legacyCategories.map((category) => legacyCategoryPath(category.slug)),
+    // The live 360 tours (the same list as the sitemap).
+    ...tourPaths,
   ].map(normalizePath);
 }
 
