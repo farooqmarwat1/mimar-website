@@ -9,7 +9,8 @@
  * header link only, so crawlers and the legacy redirect map never see a hop.
  */
 
-import { withTrailingSlash } from "@/lib/trailing-slash";
+import { pandamartTourPath, tourPaths } from "@/lib/tour-paths";
+import { withTrailingSlash, withoutTrailingSlash } from "@/lib/trailing-slash";
 
 export const locales = ["en", "ar"] as const;
 export type Locale = (typeof locales)[number];
@@ -104,17 +105,22 @@ export function localizeDigitsDeep<T>(value: T, locale: Locale): T {
   return value;
 }
 
+const staticTourPaths = new Set(tourPaths.filter((path) => path !== pandamartTourPath));
+
 /**
  * Prefix an internal path for a locale: `localeHref("ar", "/projects")` ->
  * "/ar/projects"; English paths are returned unchanged. External links,
  * mailto:, tel: and hash links always pass through. Static files (PDFs, tour
- * folders) and `/admin` are language-neutral: wrap only page links.
+ * folders) and `/admin` are language-neutral: wrap only page links. The static
+ * 360 tours in src/lib/tour-paths.ts keep their English path.
  */
 export function localeHref(locale: Locale, href: string): string {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("#")) return href;
   // Page URLs end in a slash, like the old site (src/lib/trailing-slash.ts).
   if (locale === defaultLocale) return withTrailingSlash(href);
   const path = href.startsWith("/") ? href : `/${href}`;
+  // The Pano2VR tours are static English pages with no /ar copy; only Pandamart has one.
+  if (staticTourPaths.has(withoutTrailingSlash(path.split(/[?#]/)[0]))) return withTrailingSlash(path);
   if (path === AR_PREFIX || path.startsWith(`${AR_PREFIX}/`) || path.startsWith(`${AR_PREFIX}?`)) return withTrailingSlash(path);
   return withTrailingSlash(path === "/" ? AR_PREFIX : `${AR_PREFIX}${path}`);
 }

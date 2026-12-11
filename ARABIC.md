@@ -15,7 +15,7 @@ Added 22 Oct 2026 (owner request). English stays at the root; Arabic lives under
 - Arabic pages are thin: they build metadata and render the same view components the English page uses, with `lang="ar"`.
 
 ## i18n helpers (`src/i18n/`)
-- `config.ts`: `Locale`, `localeHref(lang, "/path")` (English unchanged, Arabic prefixed with `/ar`; external, `mailto:`, `tel:` and `#` links pass through), `localizeDigits` / `localizeDigitsDeep` (Western digits to Eastern Arabic-Indic, skipping digits touching Latin letters), `comma(lang)`, `pick(lang, en, ar)`, `isRtl`, `stripLocale`, `localeFromPathname`.
+- `config.ts`: `Locale`, `localeHref(lang, "/path")` (English unchanged, Arabic prefixed with `/ar`; external, `mailto:`, `tel:` and `#` links pass through, and so do the static 360 tours in `src/lib/tour-paths.ts`, which have no Arabic copy; only `/tours/pandamart` gets `/ar`), `localizeDigits` / `localizeDigitsDeep` (Western digits to Eastern Arabic-Indic, skipping digits touching Latin letters), `comma(lang)`, `pick(lang, en, ar)`, `isRtl`, `stripLocale`, `localeFromPathname`.
 - `Num.tsx`: a standalone number token (`<Num value="01" locale={lang} />`), forced `dir="ltr"`.
 - `dictionaries/{en,ar}.ts` + `getDictionary(lang)`: shared chrome and reusable-section copy only (nav, header, footer, contact form, section headings, blog categories). Page-specific copy does **not** go here.
 
