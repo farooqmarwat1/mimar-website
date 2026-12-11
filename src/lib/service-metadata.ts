@@ -42,6 +42,24 @@ const serviceSeo: Record<string, { title: string; description: string; keywords:
     description: "Interactive property explorer tools for browsing units, floor plans, amenities, views and availability in real time.",
     keywords: ["property explorer", "interactive real estate", "unit selector", "real estate sales tool"],
   },
+  // The three sub-pages below had "{name} - Mimar Studios" and their one-line intro as the description
+  // (11 Dec 2026, owner request; SEO_MIGRATION.md point 61). Deliverables 1 and 8 have no row for them and
+  // Search Console shows almost no searches, so the words say what each product is and who it is for.
+  "dual-screen-navigator": {
+    title: "Dual Screen Navigator for Real Estate Sales | Mimar Studios",
+    description: "A two-screen setup for the sales gallery: the agent runs the 3D tour on a touch panel while buyers watch units, views and availability on the big screen.",
+    keywords: ["dual screen navigator", "sales gallery touch screen", "interactive sales gallery", "real estate sales tool"],
+  },
+  "interactive-prints": {
+    title: "Interactive Prints & AR Brochures for Real Estate | Mimar Studios",
+    description: "Brochures, hoardings and boards that open a 3D model of the building on a phone with augmented reality. Design, printing and the AR build in one studio.",
+    keywords: ["interactive prints", "AR brochure", "interactive brochure", "augmented reality real estate"],
+  },
+  "smart-home": {
+    title: "Virtual Smart Home Showroom for Real Estate | Mimar Studios",
+    description: "An interactive 3D showroom where buyers dim the lights, close the blinds and try smart-home scenes before the home is built, on a kiosk, tablet or headset.",
+    keywords: ["virtual smart home", "smart home showroom", "smart home demo", "interactive real estate"],
+  },
   branding: {
     title: "Real Estate Branding & Brand Identity Services | Mimar",
     description: "Brand strategy, visual identity, guidelines and property collateral for architecture and real estate projects.",

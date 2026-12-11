@@ -14,24 +14,11 @@ import { regionList } from "@/lib/regions";
 import { getOpenJobs } from "@/lib/jobs";
 import { localeHref } from "@/i18n/config";
 import { AUTHOR_SLUGS, authorPath } from "@/lib/authors";
+import { hmrTourUnits, legacyTourPaths } from "@/lib/tour-paths";
 
 // Open careers pages and blog articles come from Firestore; admin edits refresh this immediately, hourly is the safety net.
 export const revalidate = 3600;
 
-// Other restored Pano2VR tours (see legacyTours in next.config.mjs).
-const legacyTourPaths = [
-  "/tours/aurumone/2-bed-apartment",
-  "/tours/aurumone/3-bed-apartment",
-  "/tours/the360residences/one-bed",
-  "/tours/the360residences/two-bed",
-  "/tours/the360residences/loft",
-  "/ud-courtyard-type-a",
-  "/ud-courtyard-type-b",
-  "/ud-courtyard-type-c",
-  "/ud-courtyard-type-d",
-  "/gardenialivings-onebed",
-  "/gardenialivings-twobed",
-];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, openJobs, articles] = await Promise.all([getProjects(), getOpenJobs(), getBlogEntries()]);
@@ -56,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl("/visualization-proposal"), changeFrequency: "yearly", priority: 0.4 },
     { url: siteUrl("/my-bookings"), changeFrequency: "yearly", priority: 0.3 },
     // HMR 360 tours served from public/tours/hmr (see rewrites in next.config.mjs).
-    ...["one-bedroom", "two-bedroom", "three-bedroom", "four-bedroom", "penthouse", "townhouse"].map((unit) => ({
+    ...hmrTourUnits.map((unit) => ({
       url: siteUrl(`/tours/hmr/${unit}`),
       changeFrequency: "yearly" as const,
       priority: 0.4,
